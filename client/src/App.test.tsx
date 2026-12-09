@@ -1884,13 +1884,13 @@ describe('Admin Attendance Corrections', () => {
         return { ok: true, json: async () => ({ success: true, expiresAt: new Date(Date.now() + 900_000).toISOString() }) } as Response;
       }
       if (url.includes('/api/admin/users')) {
-        // SAFETY: Fetch users list mock (Ada matches the bundled manifest)
+        // SAFETY: Fetch users list mock (Narciso matches the bundled manifest)
         return {
           ok: true,
           json: async () => ({
             success: true,
             users: [
-              { userId: 'u1', fullName: 'Ada Lovelace', rfidUid: 'RFID-1', employeeType: 'INTERN', status: 'ACTIVE' },
+              { userId: 'u1', fullName: 'Narciso Lontoc', rfidUid: 'RFID-1', employeeType: 'INTERN', status: 'ACTIVE' },
               { userId: 'u2', fullName: 'Zed Nullman', rfidUid: 'RFID-2', employeeType: 'INTERN', status: 'ACTIVE' },
             ],
           }),
@@ -1916,13 +1916,13 @@ describe('Admin Attendance Corrections', () => {
 
       expect(await screen.findByText('2 users')).toBeInTheDocument();
       expect(screen.getByRole('columnheader', { name: 'Voice' })).toBeInTheDocument();
-      // Ada has a bundled manifest clip: Bea badge + Play + Regenerate.
-      const adaRow = (await screen.findByText('Ada Lovelace')).closest('tr');
-      expect(adaRow).not.toBeNull();
+      // Narciso has a bundled manifest clip: Bea badge + Play + Regenerate.
+      const narcisoRow = (await screen.findByText('Narciso Lontoc')).closest('tr');
+      expect(narcisoRow).not.toBeNull();
       // SAFETY: closest('tr') is checked non-null on the line above
-      expect(within(adaRow as HTMLElement).getByText('Bea')).toBeInTheDocument();
+      expect(within(narcisoRow as HTMLElement).getByText('Bea')).toBeInTheDocument();
       // SAFETY: closest('tr') is checked non-null on the line above
-      expect(within(adaRow as HTMLElement).getByRole('button', { name: 'Play' })).toBeInTheDocument();
+      expect(within(narcisoRow as HTMLElement).getByRole('button', { name: 'Play' })).toBeInTheDocument();
       // Unknown name: Piper fallback still offers Regenerate.
       const zedRow = (await screen.findByText('Zed Nullman')).closest('tr');
       expect(zedRow).not.toBeNull();
