@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import {
+  DEFAULT_NAME_PROFILES,
   getClonedBeaAudioUrl,
   getClonedBeaNameAudioUrl,
   getWorkerNameAudioUrl,
@@ -86,14 +88,24 @@ describe('clonedBeaVoice', () => {
       expect(getClonedBeaNameAudioUrl(null, 'Rocel Ann Ramon')).toBe('/voices/bea/names/APG-2026-126.mp3');
     });
 
+    it('only lists people whose clip is in the bundle, so a deleted intern never points at a missing file', () => {
+      // SAFETY: the bundled manifest is written by the name generator with this shape (vitest runs from client/).
+      const bundled = JSON.parse(readFileSync('public/voices/bea/bea-name-manifest.json', 'utf8')) as {
+        profiles: Record<string, { audioFile: string }>;
+      };
+      for (const [id, entry] of Object.entries(DEFAULT_NAME_PROFILES)) {
+        expect(bundled.profiles[id]?.audioFile, id).toBe(entry.audioFile);
+      }
+    });
+
     it('returns null for unknown person', () => {
       const url = getClonedBeaNameAudioUrl('UNKNOWN-999', null);
       expect(url).toBeNull();
     });
 
     it('prefers person ID over employee name when both provided', () => {
-      const url = getClonedBeaNameAudioUrl('APG-2026-092', 'Wrong Name');
-      expect(url).toBe('/voices/bea/names/APG-2026-092.mp3');
+      const url = getClonedBeaNameAudioUrl('APG-2026-113', 'Wrong Name');
+      expect(url).toBe('/voices/bea/names/APG-2026-113.mp3');
     });
 
     it('uses runtime manifest when set', () => {

@@ -6,7 +6,7 @@
  * generates cloned name audio via local VoiceStudio (Ma'am Bea profile), and creates a machine-readable manifest.
  *
  * Usage:
- *   npx tsx scripts/generate_existing_intern_names.ts [--dry-run] [--missing-only] [--force] [--person-id <id>]
+ *   npx tsx scripts/generate_existing_intern_names.ts [--dry-run] [--missing-only] [--force] [--person-id <id>] [--prune]
  */
 
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -86,6 +86,8 @@ export type BatchGeneratorOptions = {
   mockUsers?: SheetUser[];
   backupPath?: string;
   dbPath?: string;
+  /** Remove clips of people no longer in the roster. Needs the full, current roster. */
+  prune?: boolean;
 };
 
 export const CUSTOM_PRONUNCIATION_OVERRIDES: Record<string, string> = {
@@ -97,6 +99,8 @@ export const CUSTOM_PRONUNCIATION_OVERRIDES: Record<string, string> = {
   'APG-2026-124': 'Prince Lorenz Lu Ang',
   // Spanish "ll": "Se-vil-yah", not "Se-vil-la".
   'APG-2026-125': 'Kyla Mae Sevilyah',
+  // "Aron" as "Ey-ron" (stress on the "Ey"); "Eyron" and "Ayron" came out wrong.
+  'APG-2026-129': 'Mar Eighron Cruz',
 };
 
 export function normalizePronunciation(rawName: string, personId?: string): string {
@@ -127,6 +131,14 @@ export function normalizePronunciation(rawName: string, personId?: string): stri
   // Clean hyphens in first names like "Ar-jee" -> "Arjee"
   spoken = spoken.replace(/Ar-jee/gi, 'Arjee');
   return normalizeName(spoken);
+}
+
+/** Drops manifest entries for people no longer in the roster; returns their ids. */
+export function pruneDeletedPeople(manifest: NameManifest, roster: SheetUser[]): string[] {
+  const rosterIds = new Set(roster.map((u) => u.userId));
+  const gone = Object.keys(manifest.profiles).filter((id) => !rosterIds.has(id));
+  for (const id of gone) delete manifest.profiles[id];
+  return gone;
 }
 
 function sha256File(filePath: string): string {
@@ -351,6 +363,7 @@ export async function runBatchInternNameGeneration(
   generated: number;
   skipped: number;
   failed: number;
+  pruned: string[];
   manifest: NameManifest;
 }> {
   const {
@@ -361,6 +374,7 @@ export async function runBatchInternNameGeneration(
     mockUsers,
     backupPath,
     dbPath,
+    prune = false,
   } = options;
 
   console.log('='.repeat(75));
@@ -549,6 +563,20 @@ export async function runBatchInternNameGeneration(
     }
   }
 
+  // Deleted people leave the roster; their bundled clips and entries go with them,
+  // as do clip files no entry points at.
+  const pruned = prune && !personId ? pruneDeletedPeople(manifest, users) : [];
+  if (prune && !personId && !mockUsers) {
+    for (const dir of [CLIENT_NAMES_DIR, TAURI_NAMES_DIR]) {
+      for (const file of fs.readdirSync(dir)) {
+        if (file.endsWith('.mp3') && !manifest.profiles[file.slice(0, -4)]) {
+          if (!dryRun) fs.rmSync(path.join(dir, file));
+          console.log(`  ✗ Pruned ${path.relative(REPO_ROOT, path.join(dir, file))}`);
+        }
+      }
+    }
+  }
+
   manifest.generatedAt = new Date().toISOString();
 
   if (!dryRun && !mockUsers) {
@@ -562,6 +590,7 @@ export async function runBatchInternNameGeneration(
   console.log(`   Generated:  ${generated}`);
   console.log(`   Skipped:    ${skipped}`);
   console.log(`   Failed:     ${failed}`);
+  console.log(`   Pruned:     ${pruned.length}`);
   console.log(`   Manifest:   ${CLIENT_MANIFEST_PATH}`);
   console.log('='.repeat(75));
 
@@ -570,6 +599,7 @@ export async function runBatchInternNameGeneration(
     generated,
     skipped,
     failed,
+    pruned,
     manifest,
   };
 }
@@ -578,6 +608,7 @@ export async function runBatchInternNameGeneration(
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename)) {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
+  const prune = args.includes('--prune');
   const force = args.includes('--force');
   const missingOnly = !force || args.includes('--missing-only');
   const personIdIndex = args.indexOf('--person-id');
@@ -594,6 +625,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename
     personId,
     backupPath,
     dbPath,
+    prune,
   }).catch((err) => {
     console.error('Fatal error during batch name generation:', err);
     process.exit(1);
