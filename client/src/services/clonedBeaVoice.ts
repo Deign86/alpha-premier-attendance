@@ -98,32 +98,17 @@ interface NameProfileEntry {
   audioFile: string;
 }
 
-const DEFAULT_NAME_PROFILES: Readonly<Record<string, NameProfileEntry>> = Object.freeze({
+export const DEFAULT_NAME_PROFILES: Readonly<Record<string, NameProfileEntry>> = Object.freeze({
   'APG-2026-019': { personId: 'APG-2026-019', displayName: 'Beatriz Conos', normalizedSpeechText: 'Beatriz Conos', audioFile: '/voices/bea/names/APG-2026-019.mp3' },
   'APG-2026-113': { personId: 'APG-2026-113', displayName: 'Ar-jee Felizarte', normalizedSpeechText: 'Arjee Felizarte', audioFile: '/voices/bea/names/APG-2026-113.mp3' },
-  'APG-2026-110': { personId: 'APG-2026-110', displayName: 'Bianca Marie Antoy', normalizedSpeechText: 'Bianca Marie Antoy', audioFile: '/voices/bea/names/APG-2026-110.mp3' },
   'APG-2026-102': { personId: 'APG-2026-102', displayName: 'Deign Grey O. Lazaro', normalizedSpeechText: 'Deign Grey Lazaro', audioFile: '/voices/bea/names/APG-2026-102.mp3' },
-  'APG-2026-109': { personId: 'APG-2026-109', displayName: 'Elaizah Jane Altiche', normalizedSpeechText: 'Elaizah Jane Altiche', audioFile: '/voices/bea/names/APG-2026-109.mp3' },
-  'APG-2026-095': { personId: 'APG-2026-095', displayName: 'Jannela Pasacay', normalizedSpeechText: 'Jannela Pasacay', audioFile: '/voices/bea/names/APG-2026-095.mp3' },
-  'APG-2026-099': { personId: 'APG-2026-099', displayName: 'Jeremy Bugarin', normalizedSpeechText: 'Jeremy Bugarin', audioFile: '/voices/bea/names/APG-2026-099.mp3' },
   'APG-2026-112': { personId: 'APG-2026-112', displayName: 'John Frederick Ruiz', normalizedSpeechText: 'John Frederick Ruiz', audioFile: '/voices/bea/names/APG-2026-112.mp3' },
-  'APG-2026-092': { personId: 'APG-2026-092', displayName: 'Joseph Amandy', normalizedSpeechText: 'Joseph Amandy', audioFile: '/voices/bea/names/APG-2026-092.mp3' },
-  'APG-2026-101': { personId: 'APG-2026-101', displayName: 'Khemuel Rosh Timkang', normalizedSpeechText: 'Khemuel Rosh Timkang', audioFile: '/voices/bea/names/APG-2026-101.mp3' },
   'APG-2026-104': { personId: 'APG-2026-104', displayName: 'Kizziah Ishi De Guerto', normalizedSpeechText: 'Kizziah Ishi De Guerto', audioFile: '/voices/bea/names/APG-2026-104.mp3' },
-  'APG-2026-098': { personId: 'APG-2026-098', displayName: 'Kurt Lawrenz De Leon', normalizedSpeechText: 'Kurt Lawrenz De Leon', audioFile: '/voices/bea/names/APG-2026-098.mp3' },
-  'APG-2026-100': { personId: 'APG-2026-100', displayName: 'Kylle Ricio', normalizedSpeechText: 'Kylle Ricio', audioFile: '/voices/bea/names/APG-2026-100.mp3' },
   'APG-2026-103': { personId: 'APG-2026-103', displayName: 'Lorraine Isabel Cabigon', normalizedSpeechText: 'Lorraine Isabel Cabigon', audioFile: '/voices/bea/names/APG-2026-103.mp3' },
-  'APG-2026-111': { personId: 'APG-2026-111', displayName: 'Ma. Ellaine Zapico', normalizedSpeechText: 'Maria Ellaine Zapico', audioFile: '/voices/bea/names/APG-2026-111.mp3' },
   'APG-2026-107': { personId: 'APG-2026-107', displayName: 'Margaux Zyann Delaog', normalizedSpeechText: 'Margaux Zyann Delaog', audioFile: '/voices/bea/names/APG-2026-107.mp3' },
-  'APG-2026-097': { personId: 'APG-2026-097', displayName: 'Mary Antonette Yaguel', normalizedSpeechText: 'Mary Antonette Yaguel', audioFile: '/voices/bea/names/APG-2026-097.mp3' },
-  'APG-2026-106': { personId: 'APG-2026-106', displayName: 'Mitchi Hashidate', normalizedSpeechText: 'Mitchi Hashidate', audioFile: '/voices/bea/names/APG-2026-106.mp3' },
   'APG-2026-105': { personId: 'APG-2026-105', displayName: 'Narciso Lontoc', normalizedSpeechText: 'Narciso Lontoc', audioFile: '/voices/bea/names/APG-2026-105.mp3' },
   'APG-2026-114': { personId: 'APG-2026-114', displayName: 'Noeme P. Diola', normalizedSpeechText: 'Noeme Diola', audioFile: '/voices/bea/names/APG-2026-114.mp3' },
   'APG-2026-108': { personId: 'APG-2026-108', displayName: 'Raineer C. Rosado', normalizedSpeechText: 'Raineer Rosado', audioFile: '/voices/bea/names/APG-2026-108.mp3' },
-  'APG-2026-094': { personId: 'APG-2026-094', displayName: 'Rona Khristelle Angelique Pacada', normalizedSpeechText: 'Rona Khristelle Angelique Pacada', audioFile: '/voices/bea/names/APG-2026-094.mp3' },
-  'USR_INT_001': { personId: 'USR_INT_001', displayName: 'Maria Santos', normalizedSpeechText: 'Maria Santos', audioFile: '/voices/bea/names/USR_INT_001.mp3' },
-  'USR_INT_002': { personId: 'USR_INT_002', displayName: 'JUAN DELA CRUZ', normalizedSpeechText: 'Juan Dela Cruz', audioFile: '/voices/bea/names/USR_INT_002.mp3' },
-  'USR_EMP_001': { personId: 'USR_EMP_001', displayName: 'Ada Lovelace', normalizedSpeechText: 'Ada Lovelace', audioFile: '/voices/bea/names/USR_EMP_001.mp3' },
   'APG-2026-115': { personId: 'APG-2026-115', displayName: 'Allaena Nicole E. Vizon', normalizedSpeechText: 'Allaena Nicole Vizon', audioFile: '/voices/bea/names/APG-2026-115.mp3' },
   'APG-2026-116': { personId: 'APG-2026-116', displayName: 'Maricon C. Danao', normalizedSpeechText: 'Maricon Danao', audioFile: '/voices/bea/names/APG-2026-116.mp3' },
   'APG-2026-117': { personId: 'APG-2026-117', displayName: 'Jennirille Lhoize S. Cordova', normalizedSpeechText: 'Jennirille Lhoize Cordova', audioFile: '/voices/bea/names/APG-2026-117.mp3' },
@@ -131,6 +116,9 @@ const DEFAULT_NAME_PROFILES: Readonly<Record<string, NameProfileEntry>> = Object
   'APG-2026-119': { personId: 'APG-2026-119', displayName: 'Melanie P. Garcia', normalizedSpeechText: 'Melanie Garcia', audioFile: '/voices/bea/names/APG-2026-119.mp3' },
   'APG-2026-125': { personId: 'APG-2026-125', displayName: 'Kyla Mae B. Sevilla', normalizedSpeechText: 'Kyla Mae Sevilyah', audioFile: '/voices/bea/names/APG-2026-125.mp3' },
   'APG-2026-126': { personId: 'APG-2026-126', displayName: 'Rocel Ann N. Ramon', normalizedSpeechText: 'Rocel Ann Ramon', audioFile: '/voices/bea/names/APG-2026-126.mp3' },
+  'APG-2026-127': { personId: 'APG-2026-127', displayName: 'Rhaven Joshua Untivero', normalizedSpeechText: 'Rhaven Joshua Untivero', audioFile: '/voices/bea/names/APG-2026-127.mp3' },
+  'APG-2026-128': { personId: 'APG-2026-128', displayName: 'Annedrei Amaru B. Basilio', normalizedSpeechText: 'Annedrei Amaru Basilio', audioFile: '/voices/bea/names/APG-2026-128.mp3' },
+  'APG-2026-129': { personId: 'APG-2026-129', displayName: 'Mar Aron L. Cruz', normalizedSpeechText: 'Mar Eighron Cruz', audioFile: '/voices/bea/names/APG-2026-129.mp3' },
 });
 
 function normalizeNameForLookup(name: string): string {

@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { leadInMsFromPcm, normalizePronunciation, runBatchInternNameGeneration } from '../../scripts/generate_existing_intern_names.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  leadInMsFromPcm,
+  normalizePronunciation,
+  pruneDeletedPeople,
+  runBatchInternNameGeneration,
+  type NameManifest,
+  type NameManifestEntry,
+} from '../../scripts/generate_existing_intern_names.js';
 import type { SheetUser } from '../src/sheets.js';
 
 describe('batch intern name voice generation', () => {
@@ -118,6 +128,47 @@ describe('batch intern name voice generation', () => {
   it('drops the hyphen from "Ar-jee" whatever its casing', () => {
     expect(normalizePronunciation('Ar-jee Felizarte')).toBe('Arjee Felizarte');
     expect(normalizePronunciation('Ar-Jee Felizarte')).toBe('Arjee Felizarte');
+  });
+
+  it('prunes manifest entries of people deleted from the roster, keeping everyone still on it', () => {
+    const entry = (personId: string): NameManifestEntry => ({
+      personId,
+      displayName: personId,
+      normalizedSpeechText: personId,
+      employeeType: 'INTERN',
+      voiceProfileVersion: 'voicestudio-bea-v3',
+      audioFile: `/voices/bea/names/${personId}.mp3`,
+      generatedAt: '2026-12-09T00:00:00.000Z',
+      audioHash: 'hash',
+    });
+    const manifest: NameManifest = {
+      version: '1.0.0',
+      voice: 'bea',
+      engine: 'voicestudio-bea-cloned',
+      generatedAt: '2026-12-09T00:00:00.000Z',
+      profiles: { 'APG-1': entry('APG-1'), 'APG-2': entry('APG-2'), 'APG-3': entry('APG-3') },
+    };
+    // An inactive person is still on the roster; only a deleted one loses the clip.
+    const roster: SheetUser[] = [
+      { userId: 'APG-1', fullName: 'One', status: 'ACTIVE' },
+      { userId: 'APG-3', fullName: 'Three', status: 'INACTIVE' },
+    ];
+
+    expect(pruneDeletedPeople(manifest, roster)).toEqual(['APG-2']);
+    expect(Object.keys(manifest.profiles)).toEqual(['APG-1', 'APG-3']);
+  });
+
+  it('bundles exactly one clip per manifest entry, identically for the web client and the app', () => {
+    const repo = fileURLToPath(new URL('../..', import.meta.url));
+    for (const root of ['client/public', 'src-tauri/resources']) {
+      const voices = path.join(repo, root, 'voices', 'bea');
+      // SAFETY: the bundled manifest is written by runBatchInternNameGeneration as a NameManifest.
+      const manifest = JSON.parse(fs.readFileSync(path.join(voices, 'bea-name-manifest.json'), 'utf8')) as NameManifest;
+      const files = fs.readdirSync(path.join(voices, 'names')).filter((f) => f.endsWith('.mp3')).sort();
+      expect(files).toEqual(Object.keys(manifest.profiles).map((id) => `${id}.mp3`).sort());
+    }
+    expect(fs.readFileSync(path.join(repo, 'client/public/voices/bea/bea-name-manifest.json'), 'utf8'))
+      .toBe(fs.readFileSync(path.join(repo, 'src-tauri/resources/voices/bea/bea-name-manifest.json'), 'utf8'));
   });
 });
 
