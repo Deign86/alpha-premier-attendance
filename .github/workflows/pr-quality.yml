@@ -5,6 +5,10 @@
 #   1. Added concurrency control to cancel in-progress runs when a PR receives newer commits.
 #   2. Runs on every PR, docs-only ones too: main requires this check for auto-merge.
 #   3. Documented anti-slop review gate parameters.
+#   4. Triggers on pull_request: GitHub blocks pull_request_target on public
+#      repositories by default since 2026-12-02, which left this required check
+#      stuck at startup_failure. PRs from forks get a read-only token, so the
+#      action can only report there, not comment or label.
 #
 # Expected Impact on Build Time:
 #   - Eliminates redundant queued runs on rapid PR iteration.
@@ -16,7 +20,7 @@
 name: PR Quality
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
 
 concurrency:
