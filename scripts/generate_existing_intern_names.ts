@@ -101,6 +101,8 @@ export const CUSTOM_PRONUNCIATION_OVERRIDES: Record<string, string> = {
   'APG-2026-125': 'Kyla Mae Sevilyah',
   // "Aron" as "Ey-ron" (stress on the "Ey"); "Eyron" and "Ayron" came out wrong.
   'APG-2026-129': 'Mar Eighron Cruz',
+  // "Lau-LEE-ta"; "Lowleeta" came out as "Lolita".
+  'APG-2026-131': 'Angela Lao-lee-tah',
 };
 
 export function normalizePronunciation(rawName: string, personId?: string): string {

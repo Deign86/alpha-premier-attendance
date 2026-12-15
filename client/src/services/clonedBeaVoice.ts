@@ -119,6 +119,8 @@ export const DEFAULT_NAME_PROFILES: Readonly<Record<string, NameProfileEntry>> =
   'APG-2026-127': { personId: 'APG-2026-127', displayName: 'Rhaven Joshua Untivero', normalizedSpeechText: 'Rhaven Joshua Untivero', audioFile: '/voices/bea/names/APG-2026-127.mp3' },
   'APG-2026-128': { personId: 'APG-2026-128', displayName: 'Annedrei Amaru B. Basilio', normalizedSpeechText: 'Annedrei Amaru Basilio', audioFile: '/voices/bea/names/APG-2026-128.mp3' },
   'APG-2026-129': { personId: 'APG-2026-129', displayName: 'Mar Aron L. Cruz', normalizedSpeechText: 'Mar Eighron Cruz', audioFile: '/voices/bea/names/APG-2026-129.mp3' },
+  'APG-2026-130': { personId: 'APG-2026-130', displayName: 'Claire Ann P. Jacob', normalizedSpeechText: 'Claire Ann Jacob', audioFile: '/voices/bea/names/APG-2026-130.mp3' },
+  'APG-2026-131': { personId: 'APG-2026-131', displayName: 'Angela B. Laulita', normalizedSpeechText: 'Angela Lao-lee-tah', audioFile: '/voices/bea/names/APG-2026-131.mp3' },
 });
 
 function normalizeNameForLookup(name: string): string {

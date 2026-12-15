@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "voice": "bea",
   "engine": "voicestudio-bea-cloned",
-  "generatedAt": "2026-12-09T01:13:34.351Z",
+  "generatedAt": "2026-12-15T00:22:08.497Z",
   "profiles": {
     "APG-2026-019": {
       "personId": "APG-2026-019",
@@ -253,6 +253,26 @@
       "audioFile": "/voices/bea/names/APG-2026-129.mp3",
       "generatedAt": "2026-12-09T01:13:34.351Z",
       "audioHash": "310e82f26f79cbffdb51b9c9b156674b5052b3550f787d2ddabad531dc520718"
+    },
+    "APG-2026-130": {
+      "personId": "APG-2026-130",
+      "displayName": "Claire Ann P. Jacob",
+      "normalizedSpeechText": "Claire Ann Jacob",
+      "employeeType": "INTERN",
+      "voiceProfileVersion": "voicestudio-bea-v3",
+      "audioFile": "/voices/bea/names/APG-2026-130.mp3",
+      "generatedAt": "2026-12-15T00:22:08.497Z",
+      "audioHash": "ff0fec7ea46d7efe330cb705b694330542e7bd3e1c8edb3b3a940c7848e5f4ce"
+    },
+    "APG-2026-131": {
+      "personId": "APG-2026-131",
+      "displayName": "Angela B. Laulita",
+      "normalizedSpeechText": "Angela Lao-lee-tah",
+      "employeeType": "INTERN",
+      "voiceProfileVersion": "voicestudio-bea-v3",
+      "audioFile": "/voices/bea/names/APG-2026-131.mp3",
+      "generatedAt": "2026-12-15T00:22:08.497Z",
+      "audioHash": "18a44310298c413baf6364e9e10ae4aa0a7b07c40d3b3513714e46c18afafbd0"
     }
   }
 }
