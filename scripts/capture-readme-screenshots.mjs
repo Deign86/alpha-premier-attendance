@@ -1,6 +1,7 @@
-// Captures README screenshots (1280x800) from the WEB stack using FAKE demo data only.
+// Captures README screenshots (1280x800 at 1.25x, so 1600x1000 files) from the WEB stack using FAKE demo data only.
 // Prereq: `SHEETS_MODE=memory node scripts/start-dev.mjs` (API :3001, Vite :5173).
 // Usage:  node scripts/capture-readme-screenshots.mjs
+// Not on Windows: set BROWSER_PATH to a Chrome or Edge executable.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -11,7 +12,7 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputDir = path.join(rootDir, 'docs', 'screenshots');
 const WEB = 'http://127.0.0.1:5173';
 const API = 'http://127.0.0.1:3001';
-const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const BROWSER = process.env.BROWSER_PATH ?? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const CDP_PORT = 9334;
 const TZ = 'Asia/Manila';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -47,7 +48,7 @@ async function seed() {
     await call('POST', '/api/admin/users', { userId: u.userId, rfidUid: u.rfidUid, fullName: u.fullName, department: 'Interns', status: 'ACTIVE', employeeType: 'INTERN', gender: u.gender });
   }
   // previous weekdays: on time, late, half day, missing time-out, full day (409 on re-run = already seeded)
-  const pat = [['08:55', '18:02'], ['09:20', '18:05'], ['08:58', '13:05'], ['09:00', null], ['09:45', '18:10'], ['08:50', '18:00']];
+  const pat = [['07:52', '17:03'], ['08:14', '17:05'], ['07:58', '13:05'], ['07:45', null], ['09:20', '17:10'], ['07:50', '17:01']];
   for (const [di, date] of prev.entries()) {
     for (const [i, u] of DEMO.entries()) {
       const [a, b] = pat[(i + di) % pat.length];
@@ -62,7 +63,7 @@ async function seed() {
     if (!rows.some((r) => r.userId === u.userId)) await call('POST', '/api/attendance/scan', { rfidUid: u.rfidUid, source: 'MANUAL_TEST' });
   }
   rows = (await call('GET', `/api/admin/attendance?date=${today}`)).json.attendance ?? [];
-  const todayTimes = { 'DEMO-001': ['08:57', null], 'DEMO-002': ['09:25', null], 'DEMO-003': ['08:59', '13:02'], 'DEMO-004': ['10:05', null], 'DEMO-005': ['08:45', '18:01'] };
+  const todayTimes = { 'DEMO-001': ['07:52', null], 'DEMO-002': ['08:12', null], 'DEMO-003': ['07:46', '10:05'], 'DEMO-004': ['09:05', null], 'DEMO-005': ['07:41', null] };
   for (const row of rows) {
     const t = todayTimes[row.userId];
     if (!t) continue;
@@ -117,7 +118,7 @@ async function typeInto(selector, text) {
   await send('Input.insertText', { text });
 }
 async function shot(filename) {
-  await sleep(350); // let transitions settle
+  await sleep(1500); // let entrance animations settle
   const r = await send('Page.captureScreenshot', { format: 'png' });
   fs.writeFileSync(path.join(outputDir, filename), Buffer.from(r.data, 'base64'));
   console.log(`saved docs/screenshots/${filename}`);
@@ -126,7 +127,7 @@ async function shot(filename) {
 async function run() {
   await seed();
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edge-readme-'));
-  const browser = spawn(EDGE, [`--remote-debugging-port=${CDP_PORT}`, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--window-size=1280,800', `--user-data-dir=${userDataDir}`, 'about:blank'], { stdio: 'ignore' });
+  const browser = spawn(BROWSER, [`--remote-debugging-port=${CDP_PORT}`, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--window-size=1280,800', `--user-data-dir=${userDataDir}`, 'about:blank'], { stdio: 'ignore' });
   try {
     let wsUrl = '';
     for (let i = 0; i < 50 && !wsUrl; i++) {
@@ -145,7 +146,7 @@ async function run() {
     await new Promise((res) => ws.addEventListener('open', res));
     await send('Page.enable');
     await send('Runtime.enable');
-    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1.25, mobile: false });
 
     // kiosk idle
     await goto(`${WEB}/`, `document.querySelector('[data-testid="kiosk-manual-toggle"]') && !document.querySelector('[data-testid="kiosk-manual-toggle"]').disabled`, 'kiosk');
@@ -188,10 +189,17 @@ async function run() {
 
     await clickText('.admin-tabs button', 'Payroll');
     await waitFor(`document.body.innerText.includes(${JSON.stringify(DEMO[0].fullName)})`, 'payroll workspace');
+    await waitFor(`[...document.querySelectorAll('td')].some((td) => td.textContent.includes('PHP'))`, 'payroll amounts');
+    // public README: cover every peso amount, since pay over paid days gives away the intern daily rate
+    await evaluate(`document.querySelectorAll('td').forEach((td) => {
+      if (/PHP\\s*[\\d,.]*[1-9]/.test(td.textContent) && !td.querySelector('button')) td.innerHTML = '<span style="display:inline-block;width:72px;height:14px;border-radius:3px;background:#3a3a36"></span>';
+    })`);
+    if (await evaluate(`/PHP\\s*[\\d,.]*[1-9]/.test(document.body.innerText)`)) throw new Error('a peso amount is still visible on the payroll screen');
     await shot('admin-payroll.png');
   } finally {
     try { ws?.close(); } catch { /* ignore */ }
-    spawnSync('taskkill', ['/PID', String(browser.pid), '/T', '/F'], { stdio: 'ignore' });
+    if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(browser.pid), '/T', '/F'], { stdio: 'ignore' });
+    else browser.kill();
     await sleep(500);
     try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch { /* ignore */ }
   }
