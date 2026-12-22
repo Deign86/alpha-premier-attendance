@@ -356,6 +356,8 @@ MIT — see [LICENSE](LICENSE).
 | **Alpha Premier Attendance** | The front desk RFID kiosk, live attendance and intern payroll |
 | [Alpha Premier Branding Studio](https://github.com/Deign86/Alpha_Branding) | Puts the Alpha Premier frame on property photos and videos |
 | [APG Onboard, Certify and Daily Progress](https://github.com/Deign86/apg-onboarding-system) | Intern records, certificates and the daily work log |
+| [Alpha Premier ID Maker](https://github.com/Deign86/apg-id-creator) | Makes and prints the employee and intern ID cards |
+| [Alpha Premier Group website](https://github.com/Deign86/apg-website) | The public website, listings, careers and its admin portal |
 
 ---
 
