@@ -1,29 +1,31 @@
 <p align="center">
-  <img src="assets/logo_phoenix.png" width="120" alt="Alpha Premier logo" />
+  <img src="src-tauri/icons/icon.png" width="112" alt="Alpha Premier Attendance icon" />
 </p>
 
 <h1 align="center">Alpha Premier Attendance</h1>
 
 <p align="center">
-  <strong>Windows-first RFID attendance kiosk for the front desk.</strong><br />
+  <strong>The RFID attendance kiosk for the front desk.</strong><br />
   Tap a card. See the photo. Done in under a second.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square" alt="Windows 10/11" />
-  <img src="https://img.shields.io/badge/Tauri-v2-FFC131?style=flat-square" alt="Tauri v2" />
-  <img src="https://img.shields.io/badge/store-SQLite-003B57?style=flat-square" alt="SQLite" />
-  <img src="https://img.shields.io/github/v/release/Deign86/alpha-premier-attendance?style=flat-square&color=DAA520&label=version" alt="Latest release" />
+  <a href="https://github.com/Deign86/alpha-premier-attendance/releases/latest"><img src="https://img.shields.io/github/v/release/Deign86/alpha-premier-attendance?style=flat-square&color=C6A254&labelColor=151613&label=version" alt="Latest release" /></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20macOS-C6A254?style=flat-square&labelColor=151613" alt="platform Windows · macOS" />
+  <img src="https://img.shields.io/badge/Tauri-v2-C6A254?style=flat-square&labelColor=151613" alt="Tauri v2" />
+  <img src="https://img.shields.io/badge/React-19-C6A254?style=flat-square&labelColor=151613" alt="React 19" />
+  <img src="https://img.shields.io/badge/store-SQLite-C6A254?style=flat-square&labelColor=151613" alt="store SQLite" />
+  <img src="https://img.shields.io/badge/license-MIT-C6A254?style=flat-square&labelColor=151613" alt="license MIT" />
 </p>
 
 <p align="center">
+  <a href="#overview">Overview</a> ·
   <a href="#download">Download</a> ·
   <a href="#features">Features</a> ·
-  <a href="#kiosk">Kiosk</a> ·
-  <a href="#payroll">Payroll</a> ·
-  <a href="#lan-viewer">LAN viewer</a> ·
-  <a href="#tech-stack">Stack</a> ·
-  <a href="#development">Development</a>
+  <a href="#install-and-run">Run it</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#the-apg-systems">APG systems</a>
 </p>
 
 <p align="center">
@@ -31,20 +33,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/kiosk-scan-success.png" width="800" alt="Kiosk showing a recorded time-in" />
-</p>
-
-<p align="center">
-  <em>The front-desk kiosk at rest — card tap drives the whole flow. Below: bathroom key mode, live viewer, and admin unlock.</em>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/bathroom-kiosk.png" width="800" alt="Bathroom key log kiosk mode" />
+  <em>The front desk kiosk, waiting for a card. Every screenshot uses made-up demo interns.</em>
 </p>
 
 ---
 
-## What is Alpha Premier Attendance?
+## Overview
 
 Paper logbooks and generic HR tools assume someone is watching the door. This app **is** the watcher: a Tauri v2 desktop app on the front-desk Windows laptop, the only machine connected to the RFID reader and the only attendance writer. It records **intern** time-ins and time-outs, prices each day by fixed office rules, and produces cutoff payroll — all in local SQLite — and exposes a read-only live dashboard to the office LAN.
 
@@ -75,10 +69,6 @@ Paper logbooks and generic HR tools assume someone is watching the door. This ap
 
 ## Features
 
-<p align="center">
-  <img src="docs/screenshots/live-attendance.png" width="800" alt="Live attendance viewer" />
-</p>
-
 ### Kiosk
 
 The `/` route is the always-on front screen. Mode tabs switch the workflow — press `1` for attendance, `2` for bathroom keys (keypresses are ignored while typing in inputs).
@@ -87,6 +77,14 @@ The `/` route is the always-on front screen. Mode tabs switch the workflow — p
 | --- | --- |
 | **Attendance** | Time-in/out recorded, employee photo shown, duplicate taps cooled down |
 | **Bathroom Key Log** | Male/Female key checked out to the tapper with a live elapsed timer, or returned with duration logged |
+
+<p align="center">
+  <img src="docs/screenshots/kiosk-scan-success.png" width="800" alt="Kiosk showing a recorded time-in" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/bathroom-kiosk.png" width="800" alt="Bathroom key log kiosk mode" />
+</p>
 
 Scanner feedback stays on the kiosk (processing, success + photo, unknown card, duplicate cooldown, error). Diagnostics live in admin/setup — never on the main screen. Closing the window hides the app to the tray; scanning keeps running. A scan while hidden shows a Windows toast without stealing focus.
 
@@ -159,7 +157,7 @@ How a cutoff is built:
   <img src="docs/screenshots/admin-payroll.png" width="800" alt="Admin payroll workspace with a cutoff draft" />
 </p>
 
-<p align="center"><em>Screenshots show the browser build with made-up demo interns; the installed desktop app adds cutoff generation from attendance.</em></p>
+<p align="center"><em>Screenshots show the browser build with made-up demo interns and the pay amounts covered; the installed desktop app adds cutoff generation from attendance.</em></p>
 
 Payroll rules and the checklist for changing them safely live in [docs/payroll-policy.md](docs/payroll-policy.md). The shared contract in `shared/payroll-fixtures.json` is replayed by the Rust tests.
 
@@ -168,6 +166,10 @@ Payroll rules and the checklist for changing them safely live in [docs/payroll-p
 A parallel mode digitizing the handwritten restroom-key logbook: exactly one physical key per gender (`MALE`/`FEMALE`), enforced by a partial unique index plus backend validation so a checked-out key cannot be double-issued. Live elapsed timer, searchable employee picker, and a chronological log with date filter, timestamps, duration, and `OUT`/`RETURNED` status (pictured above).
 
 ### LAN viewer
+
+<p align="center">
+  <img src="docs/screenshots/live-attendance.png" width="800" alt="Live attendance viewer" />
+</p>
 
 The front-desk laptop serves a read-only dashboard to the office network. The boss opens the printed LAN URL from any browser — no Tauri install.
 
@@ -346,6 +348,18 @@ Admin sessions are short-lived in-memory Tauri state. The admin PIN is stored on
 
 MIT — see [LICENSE](LICENSE).
 
+## The APG systems
+
+| System | What it is for |
+| --- | --- |
+| [Keystone](https://github.com/Deign86/apg-keystone) | The admin app: vouchers, funds, billing, directory and payroll |
+| **Alpha Premier Attendance** | The front desk RFID kiosk, live attendance and intern payroll |
+| [Alpha Premier Branding Studio](https://github.com/Deign86/Alpha_Branding) | Puts the Alpha Premier frame on property photos and videos |
+| [APG Onboard, Certify and Daily Progress](https://github.com/Deign86/apg-onboarding-system) | Intern records, certificates and the daily work log |
+
+---
+
 <p align="center">
+  <strong>Alpha Premier Group of Companies</strong><br />
   <a href="https://github.com/Deign86/alpha-premier-attendance">Deign86/alpha-premier-attendance</a>
 </p>
