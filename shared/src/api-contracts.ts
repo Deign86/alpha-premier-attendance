@@ -652,6 +652,7 @@ export const scanErrorCodes = [
   'INVALID_SCAN_INPUT',
   'UNKNOWN_RFID_CARD',
   'INACTIVE_USER',
+  'INTERNSHIP_FINISHED',
   'DUPLICATE_SCAN',
   'ATTENDANCE_ALREADY_COMPLETED',
   'ATTENDANCE_DATA_CONFLICT',
@@ -983,7 +984,7 @@ export type BathroomScanSuccessResponse = {
 export type BathroomScanErrorResponse = {
   success: false;
   error: {
-    code: 'BATHROOM_KEY_IN_USE' | 'USER_NOT_FOUND' | 'USER_INACTIVE' | 'ADMIN_CARD_NOT_ALLOWED' | 'GENDER_NOT_SET' | 'INVALID_RFID_UID' | 'INTERNAL_ERROR';
+    code: 'BATHROOM_KEY_IN_USE' | 'USER_NOT_FOUND' | 'USER_INACTIVE' | 'INTERNSHIP_FINISHED' | 'ADMIN_CARD_NOT_ALLOWED' | 'GENDER_NOT_SET' | 'INVALID_RFID_UID' | 'INTERNAL_ERROR';
     message: string;
   };
   genderKey?: BathroomGenderKey;

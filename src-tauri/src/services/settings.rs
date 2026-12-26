@@ -22,6 +22,9 @@ pub mod key {
     pub const CLOUD_MAIN_RECORD_SINCE: &str = "cloud_main_record_since";
     pub const ADMIN_UNLOCK_GUARD: &str = "admin_unlock_guard";
     pub const ADMIN_ACCOUNTS: &str = "admin_accounts";
+    pub const INTERN_HOURS_SENT: &str = "intern_hours_sent";
+    pub const INTERN_HOURS_READ_AT: &str = "intern_hours_read_at";
+    pub const LAST_DAYS_READ_AT: &str = "last_days_read_at";
     pub const DTR_SYNC_ENABLED: &str = "intern_dtr_sync_enabled";
 }
 
@@ -73,6 +76,13 @@ pub async fn delete(db: &SqlitePool, key: &str) -> Result<(), String> {
         .await
         .map(|_| ())
         .map_err(|e| e.to_string())
+}
+
+/// Whether the time kept under `key` is `every` or longer before `now`. Nothing kept, a time that cannot be read, and
+/// one ahead of `now` (the computer's clock was set back) all count as due.
+pub async fn is_due(db: &SqlitePool, key: &str, every: chrono::Duration, now: chrono::DateTime<chrono::Utc>) -> bool {
+    let kept = get(db, key).await.and_then(|at| chrono::DateTime::parse_from_rfc3339(&at).ok());
+    kept.is_none_or(|at| at > now || now.signed_duration_since(at) >= every)
 }
 
 /// A failed read is an error; a value that is not this JSON reads as nothing stored.

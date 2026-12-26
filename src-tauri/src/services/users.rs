@@ -43,7 +43,7 @@ pub(crate) async fn upsert_user_record<'c, E>(
 where
     E: sqlx::Executor<'c, Database = sqlx::Sqlite>,
 {
-    let result = sqlx::query("INSERT INTO users (user_id, rfid_uid, full_name, department, status, created_at, employee_type, daily_rate_centavos, payroll_profile_id, photo_url, gender, card_type, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET rfid_uid=excluded.rfid_uid, full_name=excluded.full_name, department=excluded.department, status=excluded.status, employee_type=excluded.employee_type, gender=COALESCE(excluded.gender, users.gender), daily_rate_centavos=excluded.daily_rate_centavos, payroll_profile_id=excluded.payroll_profile_id, photo_url=excluded.photo_url, card_type=excluded.card_type, revision=users.revision+1, updated_at=excluded.updated_at")
+    let result = sqlx::query("INSERT INTO users (user_id, rfid_uid, full_name, department, status, created_at, employee_type, daily_rate_centavos, payroll_profile_id, photo_url, gender, card_type, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET rfid_uid=excluded.rfid_uid, full_name=excluded.full_name, department=excluded.department, status=excluded.status, employee_type=excluded.employee_type, gender=COALESCE(excluded.gender, users.gender), daily_rate_centavos=excluded.daily_rate_centavos, payroll_profile_id=excluded.payroll_profile_id, photo_url=excluded.photo_url, card_type=excluded.card_type, off_after_last_day=CASE WHEN excluded.status=users.status THEN users.off_after_last_day ELSE 0 END, revision=users.revision+1, updated_at=excluded.updated_at")
         .bind(user_id).bind(rfid_uid).bind(full_name).bind(department).bind(status).bind(now).bind(employee_type)
         .bind(daily_rate_centavos).bind(payroll_profile_id).bind(photo_url).bind(gender).bind(card_type).bind(now)
         .execute(db).await?;
@@ -222,17 +222,7 @@ pub(crate) async fn save_user(
     // never be timed out and a held bathroom key would block everyone of
     // that gender. Time them out or return the key first.
     if status.eq_ignore_ascii_case("INACTIVE") {
-        let today = chrono::Utc::now().with_timezone(&chrono_tz::Asia::Manila).date_naive().to_string();
-        let open_today: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM attendance WHERE user_id = ? AND attendance_date = ? AND time_in IS NOT NULL AND time_out IS NULL")
-            .bind(&user_id).bind(&today).fetch_one(&mut *tx).await.map_err(|e| e.to_string())?;
-        if open_today > 0 {
-            return Err("USER_HAS_OPEN_DAY".into());
-        }
-        let holds_key: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM bathroom_log WHERE user_id = ? AND time_in IS NULL")
-            .bind(&user_id).fetch_one(&mut *tx).await.map_err(|e| e.to_string())?;
-        if holds_key > 0 {
-            return Err("USER_HOLDS_BATHROOM_KEY".into());
-        }
+        refuse_while_in_use(&mut tx, &user_id, chrono::Utc::now()).await?;
     }
     // Checked inside the save's own transaction, so a person an administrator
     // registers at the same moment keeps the card they were just given.
@@ -294,6 +284,77 @@ pub(crate) async fn save_user(
         .await;
     }
     Ok(serde_json::json!({"success":true,"created":result == 1,"userId":&user_id}))
+}
+
+/// Refuses to turn off someone still timed in today or holding a bathroom key.
+async fn refuse_while_in_use(conn: &mut sqlx::SqliteConnection, user_id: &str, now: chrono::DateTime<chrono::Utc>) -> Result<(), String> {
+    let today = now.with_timezone(&Manila).date_naive().to_string();
+    let open_today: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM attendance WHERE user_id = ? AND attendance_date = ? AND time_in IS NOT NULL AND time_out IS NULL")
+        .bind(user_id).bind(&today).fetch_one(&mut *conn).await.map_err(|e| e.to_string())?;
+    if open_today > 0 {
+        return Err("USER_HAS_OPEN_DAY".into());
+    }
+    let holds_key: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM bathroom_log WHERE user_id = ? AND time_in IS NULL")
+        .bind(user_id).fetch_one(&mut *conn).await.map_err(|e| e.to_string())?;
+    if holds_key > 0 {
+        return Err("USER_HOLDS_BATHROOM_KEY".into());
+    }
+    Ok(())
+}
+
+/// What a tap answers when the card was turned off because the internship's last day has passed.
+pub(crate) const INTERNSHIP_FINISHED: (&str, &str) =
+    ("INTERNSHIP_FINISHED", "Internship finished. This card no longer records time. Please see HR if that isn't right.");
+
+/// Turns an intern's card off after `last_day`, or with none, on again when this is what turned it off. Nothing else
+/// about them changes. Gives whether it did: an administrator may have changed them a moment ago, and theirs stands.
+pub(crate) async fn turn_card_for_last_day(
+    state: &AppState,
+    user_id: &str,
+    last_day: Option<&str>,
+    now: chrono::DateTime<chrono::Utc>,
+) -> Result<bool, String> {
+    let at = now.to_rfc3339();
+    let mut tx = state.db.begin().await.map_err(|e| e.to_string())?;
+    let changed = match last_day {
+        Some(day) => {
+            refuse_while_in_use(&mut tx, user_id, now).await?;
+            sqlx::query("UPDATE users SET status='INACTIVE', off_after_last_day=1, last_day_applied=?, revision=revision+1, updated_at=? WHERE user_id=? AND status='ACTIVE'")
+                .bind(day).bind(&at).bind(user_id).execute(&mut *tx).await
+        }
+        None => {
+            sqlx::query("UPDATE users SET status='ACTIVE', off_after_last_day=0, last_day_applied=NULL, revision=revision+1, updated_at=? WHERE user_id=? AND off_after_last_day=1")
+                .bind(&at).bind(user_id).execute(&mut *tx).await
+        }
+    }
+    .map_err(|e| e.to_string())?
+    .rows_affected()
+        == 1;
+    if !changed {
+        return Ok(false);
+    }
+    let row = sqlx::query("SELECT rfid_uid, full_name, department, status, employee_type, daily_rate_centavos, payroll_profile_id, revision FROM users WHERE user_id = ?")
+        .bind(user_id).fetch_one(&mut *tx).await.map_err(|e| e.to_string())?;
+    let payload = serde_json::json!({
+        "userId": user_id,
+        "rfidUid": row.get::<String, _>("rfid_uid"),
+        "fullName": row.get::<String, _>("full_name"),
+        "department": row.get::<Option<String>, _>("department"),
+        "status": row.get::<String, _>("status"),
+        "employeeType": row.get::<String, _>("employee_type"),
+        "dailyRate": row.get::<Option<i64>, _>("daily_rate_centavos").map(|centavos| centavos as f64 / 100.0),
+        "payrollProfileId": row.get::<Option<String>, _>("payroll_profile_id"),
+        "revision": row.get::<i64, _>("revision"),
+        "updatedAt": &at,
+    });
+    enqueue_sync_on(state, &mut tx, "Users", user_id, "UPSERT", &payload).await;
+    tx.commit().await.map_err(|e| e.to_string())?;
+    let (event, message) = match last_day {
+        Some(day) => ("LAST_DAY_CARD_OFF", format!("Card turned off: their last day in APG Onboard was {day}")),
+        None => ("LAST_DAY_CARD_ON", "Card turned on again: their last day in APG Onboard was moved ahead or removed".to_string()),
+    };
+    crate::services::audit::log(&state.db, crate::services::audit::Entry::new(event, &at, &message, &format!("last-day-{}", uuid::Uuid::new_v4())).user(Some(user_id))).await;
+    Ok(true)
 }
 
 pub(crate) async fn delete_user_and_cascade(state: &AppState, user_id: &str) -> Result<(), String> {

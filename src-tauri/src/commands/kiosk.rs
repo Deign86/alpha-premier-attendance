@@ -108,7 +108,7 @@ pub(crate) async fn scan_rfid_at(
             serde_json::json!({"success":false,"requestId":request_id,"error":{"code":"INVALID_SCAN_INPUT","message":"rfidUid and source are required."}}),
         );
     }
-    let user = match sqlx::query("SELECT user_id, full_name, department, employee_type, daily_rate_centavos, photo_url, status, gender, card_type, rfid_uid FROM users WHERE rfid_uid = ?")
+    let user = match sqlx::query("SELECT user_id, full_name, department, employee_type, daily_rate_centavos, photo_url, status, gender, card_type, rfid_uid, off_after_last_day FROM users WHERE rfid_uid = ?")
         .bind(&uid).fetch_optional(&state.db).await {
         Ok(Some(row)) => row,
         Ok(None) => return Ok(serde_json::json!({"success":false,"requestId":request_id,"error":{"code":"UNKNOWN_RFID_CARD","message":"This RFID card is not registered."}})),
@@ -116,8 +116,13 @@ pub(crate) async fn scan_rfid_at(
     };
     let status: String = user.get("status");
     if status != "ACTIVE" {
+        let (code, message) = if user.get("off_after_last_day") {
+            crate::services::users::INTERNSHIP_FINISHED
+        } else {
+            ("INACTIVE_USER", "This user is inactive.")
+        };
         return Ok(
-            serde_json::json!({"success":false,"requestId":request_id,"error":{"code":"INACTIVE_USER","message":"This user is inactive."}}),
+            serde_json::json!({"success":false,"requestId":request_id,"error":{"code":code,"message":message}}),
         );
     }
     let card_type: String = user.try_get("card_type").unwrap_or_else(|_| "EMPLOYEE".to_string());

@@ -31,6 +31,7 @@ Check only the rows whose trigger appears in the diff.
 | `payroll_cutoffs` writes or finalize (`lib.rs`) | A finalized cutoff and the days inside it are never re-priced or rewritten. |
 | `src-tauri/db/migrations/` | New numbered file only; no edit to a released migration; old rows still load. |
 | Attendance scan, time-out or correction paths (`lib.rs`) | The payroll row and the weekly grace claim are written in the same transaction as the attendance change. |
+| `services/id_register.rs`, `services/cloud_mirror.rs` | Important: on a new kiosk nothing adds a person or sends a record before `rebuild_if_new` has succeeded; otherwise the backup replaces the real records in Firebase. |
 | `services/sheets_sync.rs`, `services/dtr_sync.rs` | SQLite stays the source of truth; a sheet failure never blocks a scan; DTR rows keep actual stamps. |
 | `.github/workflows/` | Pull-request triggers have no `paths-ignore` (required checks would never run); the three required check names are unchanged. |
 | `REVIEW.md`, `.claude/settings.json`, `scripts/verify-changed.mjs`, `AGENTS.md` | Important: the change weakens no check. A removed rule states which miss it no longer guards against. |

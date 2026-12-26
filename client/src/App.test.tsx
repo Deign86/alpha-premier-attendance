@@ -811,6 +811,18 @@ describe('RFID kiosk', () => {
     expect(screen.queryByText('INACTIVE USER')).not.toBeInTheDocument();
   });
 
+  it('tells an intern past their last day that the internship is finished', async () => {
+    mockFetch({
+      success: false,
+      requestId: 'req-finished',
+      error: { code: 'INTERNSHIP_FINISHED', message: "Internship finished. This card no longer records time. Please see HR if that isn't right." },
+    });
+    render(<App />);
+    act(() => tapCard('0004112233'));
+    expect(await screen.findByText('Internship finished')).toBeInTheDocument();
+    expect(screen.getByText("This card no longer records time. Please see HR if that isn't right.")).toBeInTheDocument();
+  });
+
   it('keeps showing the system message for errors without a plain-word version', async () => {
     mockFetch({
       success: false,

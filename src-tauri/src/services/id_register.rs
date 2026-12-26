@@ -18,7 +18,7 @@
 
 use crate::services::firebase::{ask, http, Answer, CountRefusal, Endpoints, SignInRefusal};
 use crate::services::settings::{self, key};
-use crate::services::{cloud_mirror, firebase, users};
+use crate::services::{cloud_mirror, firebase, intern_hours, last_days, users};
 use crate::state::AppState;
 use sqlx::SqlitePool;
 use std::collections::BTreeSet;
@@ -111,7 +111,22 @@ pub async fn sign_in(
     forget(&state.db, key::ID_REGISTER_PROBLEM).await;
     // A different account may see a different register: read it in full once.
     forget(&state.db, key::ID_REGISTER_COUNT).await;
+    if !has_its_records(state, &client, endpoints, &id_token).await {
+        return Ok(PullSummary::default());
+    }
     pull(state, &client, endpoints, &id_token).await
+}
+
+/// Whether this kiosk has its own records: a new computer gets them back from Firebase here. Until it has, no intern is
+/// added from the register and nothing is sent. The problem is on the backup's line, and the next pass tries again.
+async fn has_its_records(state: &AppState, client: &reqwest::Client, endpoints: &Endpoints, id_token: &str) -> bool {
+    match cloud_mirror::rebuild_if_new(state, client, endpoints, id_token).await {
+        Ok(()) => true,
+        Err(problem) => {
+            log::warn!("this kiosk's records not restored: {problem}");
+            false
+        }
+    }
 }
 
 /// Forget the sign-in. The numbers already seen are kept, so signing in again
@@ -156,10 +171,21 @@ pub async fn run_once(state: &AppState, endpoints: Option<&Endpoints>) -> Result
     if !rotated.is_empty() && rotated != refresh_token {
         settings::put(&state.db, key::ID_REGISTER_TOKEN, &rotated, &chrono::Utc::now().to_rfc3339()).await?;
     }
+    if !has_its_records(state, &client, endpoints, &id_token).await {
+        return Ok(PullSummary::default());
+    }
     let pulled = pull(state, &client, endpoints, &id_token).await;
     // The backup has its own problem line; a pull that failed does not stop it, nor the other way round.
     if let Err(problem) = cloud_mirror::push(state, &client, endpoints, &id_token).await {
         log::warn!("cloud backup pass failed: {problem}");
+    }
+    // The two lists that connect the APG systems an intern passes through, each on its own too.
+    let now = chrono::Utc::now();
+    if let Err(problem) = last_days::apply(state, &client, endpoints, &id_token, now).await {
+        log::warn!("interns' last days not read: {problem}");
+    }
+    if let Err(problem) = intern_hours::send(state, &client, endpoints, &id_token, now).await {
+        log::warn!("interns' hours not sent: {problem}");
     }
     match pulled {
         Ok(summary) => Ok(summary),
@@ -190,7 +216,7 @@ struct Issued {
 }
 
 /// `APG-2026-126`: the same shape the register's rules hold a number to.
-fn is_id_number(number: &str) -> bool {
+pub(crate) fn is_id_number(number: &str) -> bool {
     let mut parts = number.split('-');
     let digits = |part: Option<&str>, min: usize, max: usize| {
         part.is_some_and(|p| (min..=max).contains(&p.len()) && p.bytes().all(|b| b.is_ascii_digit()))
@@ -400,8 +426,12 @@ pub(crate) mod tests {
         let fake = register(vec![intern("APG-2026-126", "Juan Dela Cruz")]);
         let (endpoints, server) = serve(fake.clone()).await;
         sign_in(&state, Some(&endpoints), "kiosk@example.test", PASSWORD).await.unwrap();
-        // Signing in: the sign-in, a count to prove the account can read, then the first pull.
-        assert_eq!(std::mem::take(&mut fake.lock().unwrap().asked), vec!["signin", "count", "count", "list"]);
+        // Signing in: the sign-in, a count to prove the account can read, the 11 collections a new kiosk would get its
+        // records back from (none here), then the first pull.
+        let mut expected = vec!["signin", "count"];
+        expected.extend(["own"; 11]);
+        expected.extend(["count", "list"]);
+        assert_eq!(std::mem::take(&mut fake.lock().unwrap().asked), expected);
 
         // The first pass after signing in also sends the records, then counts each of the 11 collections once to
         // make Firebase the main record; with nothing changed, the next pass sends and counts nothing.
@@ -410,6 +440,8 @@ pub(crate) mod tests {
         // Two requests: the records, then what is kept apart (the intern's account number), on its own.
         let mut expected = vec!["token", "count", "backup", "backup"];
         expected.extend(["own"; 11]);
+        // The interns' last days, once in 15 minutes. Their hours are not sent: there is no sheet here to read.
+        expected.push("own");
         expected.extend(["token", "count"]);
         assert_eq!(std::mem::take(&mut fake.lock().unwrap().asked), expected);
 

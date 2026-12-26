@@ -157,6 +157,40 @@ pub(crate) async fn count(
     }
 }
 
+pub(crate) const DOCUMENTS_A_PAGE: usize = 300;
+
+/// Every document of a collection under the company's document: its name in the collection, and its fields.
+pub(crate) async fn documents(
+    client: &reqwest::Client,
+    endpoints: &Endpoints,
+    id_token: &str,
+    collection: &str,
+) -> Result<Vec<(String, serde_json::Value)>, Answer> {
+    let mut found = Vec::new();
+    let mut page = String::new();
+    loop {
+        let mut request = client
+            .get(format!("{}/{collection}", endpoints.register))
+            .bearer_auth(id_token)
+            .query(&[("pageSize", DOCUMENTS_A_PAGE.to_string())]);
+        if !page.is_empty() {
+            request = request.query(&[("pageToken", page.as_str())]);
+        }
+        let body = match ask(request).await {
+            Answer::Ok(body) => body,
+            other => return Err(other),
+        };
+        found.extend(body.get("documents").and_then(|d| d.as_array()).into_iter().flatten().filter_map(|d| {
+            let name = d.get("name")?.as_str()?.rsplit('/').next()?.to_string();
+            Some((name, d.get("fields")?.clone()))
+        }));
+        match body.get("nextPageToken").and_then(|t| t.as_str()).filter(|t| !t.is_empty()) {
+            Some(next) => page = next.to_string(),
+            None => return Ok(found),
+        }
+    }
+}
+
 /// A stand-in for Firebase on a loopback port, and a kiosk in a temporary
 /// folder to point at it. Tests never ask the real project.
 #[cfg(test)]
@@ -289,14 +323,14 @@ pub(crate) mod fake {
                 if let Some(code) = self.refuse_reading_back {
                     return (code, serde_json::json!([{"error": {"code": code, "message": "Missing or insufficient permissions."}}]));
                 }
-                let held: Vec<&serde_json::Value> = self.stored.iter().filter(|(name, _)| name.split('/').next() == Some(collection.as_str())).map(|(_, fields)| fields).collect();
+                let held: Vec<(&String, &serde_json::Value)> = self.stored.iter().filter(|(name, _)| name.split('/').next() == Some(collection.as_str())).collect();
                 if counting {
                     return (200, serde_json::json!([{"result": {"aggregateFields": {"n": {"integerValue": held.len().to_string()}}}, "readTime": "t"}]));
                 }
                 let query = path.split_once('?').map_or("", |(_, query)| query);
                 let number = |name: &str| query.split('&').find_map(|pair| pair.strip_prefix(&format!("{name}="))).and_then(|v| v.parse::<usize>().ok());
                 let (from, size) = (number("pageToken").unwrap_or(0), number("pageSize").unwrap_or(20));
-                let page: Vec<serde_json::Value> = held.iter().skip(from).take(size).map(|fields| serde_json::json!({"name": "n", "fields": fields})).collect();
+                let page: Vec<serde_json::Value> = held.iter().skip(from).take(size).map(|(name, fields)| serde_json::json!({"name": format!("projects/p/databases/(default)/documents/keystone/apg/{name}"), "fields": fields})).collect();
                 let mut answer = serde_json::json!({"documents": page});
                 if from + size < held.len() {
                     answer["nextPageToken"] = serde_json::json!((from + size).to_string());
