@@ -221,7 +221,6 @@ pub(crate) async fn push(
     endpoints: &Endpoints,
     id_token: &str,
 ) -> Result<usize, String> {
-    rebuild_if_new(state, client, endpoints, id_token).await?;
     let mut sent = load_sent(state);
     let (pending, _, _) = changes(state, &sent).await?;
     let mut left = pending.len();
@@ -339,8 +338,10 @@ fn bind<'q>(query: sqlx::query::Query<'q, sqlx::Sqlite, sqlx::sqlite::SqliteArgu
 }
 
 /// A kiosk with no people and no record of ever having sent anything is a new or reinstalled computer: its database
-/// is filled from Firebase, whole or not at all. A kiosk that has people is never touched.
-async fn rebuild_if_new(state: &AppState, client: &reqwest::Client, endpoints: &Endpoints, id_token: &str) -> Result<(), String> {
+/// is filled from Firebase, whole or not at all. A kiosk that has people is never touched. It comes before anything
+/// else adds a person or sends a record (`id_register::has_its_records`): with one person here the kiosk no longer
+/// counts as new, and its backup would replace the real records in Firebase.
+pub(crate) async fn rebuild_if_new(state: &AppState, client: &reqwest::Client, endpoints: &Endpoints, id_token: &str) -> Result<(), String> {
     if sent_file(state).exists() {
         return Ok(());
     }

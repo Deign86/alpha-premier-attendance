@@ -31,7 +31,7 @@ Once everything has been sent, the kiosk counts each collection in Firebase agai
 
 ## A new or reinstalled kiosk
 
-A kiosk with **no people and no `cloud-backup.json`** fills its database from Firebase on its first pass after signing in, whole or not at all, and sends nothing back. A kiosk that has people is never filled. So: to replace the kiosk PC, install the program, set the admin PIN, sign in under Admin → System, and wait for the pass. Do not sign a second computer in with the kiosk's account while the kiosk is in use: there is one writer.
+A kiosk with **no people and no `cloud-backup.json`** fills its database from Firebase when it is signed in, whole or not at all, and sends nothing back. Only then are new interns added from the ID register. If the records cannot be read, it adds nobody and sends nothing, says why under Admin → System, and tries again every two minutes. A kiosk that has people is never filled. So: to replace the kiosk PC, install the program, set the admin PIN, and sign in under Admin → System before registering anyone. Do not sign a second computer in with the kiosk's account while the kiosk is in use: there is one writer.
 
 ## Reading the status
 
