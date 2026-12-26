@@ -470,7 +470,7 @@ pub(crate) async fn process_bathroom_scan(
     }
 
     let user_row = sqlx::query(
-        "SELECT user_id, full_name, department, status, gender, card_type, photo_url FROM users WHERE rfid_uid = ?",
+        "SELECT user_id, full_name, department, status, gender, card_type, photo_url, off_after_last_day FROM users WHERE rfid_uid = ?",
     )
     .bind(&normalized_uid)
     .fetch_optional(&state.db)
@@ -492,11 +492,16 @@ pub(crate) async fn process_bathroom_scan(
 
     let user_status: String = user_row.get("status");
     if user_status != "ACTIVE" {
+        let (code, message) = if user_row.get("off_after_last_day") {
+            crate::services::users::INTERNSHIP_FINISHED
+        } else {
+            ("USER_INACTIVE", "Employee record is inactive.")
+        };
         return Ok(serde_json::json!({
             "success": false,
             "error": {
-                "code": "USER_INACTIVE",
-                "message": "Employee record is inactive."
+                "code": code,
+                "message": message
             }
         }));
     }

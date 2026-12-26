@@ -3,7 +3,8 @@
 
 use super::kiosk::scan_rfid_impl;
 use crate::services::cloud_mirror::tests::{add_user, everything, named};
-use crate::services::cloud_mirror::{status, DOCUMENTS_A_PAGE, NOT_READABLE};
+use crate::services::cloud_mirror::{status, NOT_READABLE};
+use crate::services::firebase::DOCUMENTS_A_PAGE;
 use crate::services::firebase::fake::{close, intern, kiosk, register, serve, PASSWORD};
 use crate::services::id_register::tests::card_of;
 use crate::services::id_register::{self, run_once, sign_in};

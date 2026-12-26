@@ -2646,3 +2646,16 @@ OWNS: `src-tauri/src/services/attendance.rs` and what moved into it, `commands/*
   CHECK: `npm run lint:oxlint && npm run typecheck && npm test`; `cd src-tauri && cargo test --no-fail-fast`
   EVIDENCE: oxlint exit 0 (2 warnings, both already on main), typecheck clean; shared 32, client 622 in 26 files, server 208; cargo lib 427 passed 0 failed, other targets 18/80/36/63/24/3 (2026-11-21). The desktop app was not run.
 
+## Interns' hours out, last days in (Keystone ADR 0083, 2026-12-26)
+
+OWNS: `src-tauri/src/services/intern_hours.rs`, `services/last_days.rs`, migration 0023, `turn_card_for_last_day` in `services/users.rs`, the `INTERNSHIP_FINISHED` tap answer, `docs/id-register.md`.
+
+- [x] L1: A card goes off only after the last day has passed in Manila, once for each day, never for someone timed in or holding a key; it comes back on only if this turned it off; a list that could not be read changes nothing.
+  CHECK: `cd src-tauri && cargo test --lib last_day`
+  EVIDENCE: the four `last_day_*` tests and `property_last_day_never_acts_early_twice_or_on_an_administrators_choice` (20,000 steps) ok (2026-12-26).
+- [x] L2: COMPLETED HOURS is found by its label and sent when it changes, with only the fields Keystone's rules accept; a total that cannot be read is a problem, not a number.
+  CHECK: `cd src-tauri && cargo test --lib -- intern_hours intern_tabs`
+  EVIDENCE: all ok, `property_intern_hours_are_always_ones_keystone_accepts` over 20,000 tabs. The same writes sent to the Firestore emulator under Keystone's own firestore.rules: accepted, and one with a pay field refused (2026-12-26). The real sheet was not read.
+- [x] L3: Repo gates pass.
+  CHECK: `npm run lint:oxlint && npm run typecheck && npm test`; `cd src-tauri && cargo test --no-fail-fast`
+  EVIDENCE: oxlint exit 0 (2 warnings, both already on main), typecheck clean; shared 32, client 624, server 211; browser tests 11; cargo lib 439 passed 0 failed, other targets 18/80/36/63/24/3 (2026-12-26). The desktop app was not run.

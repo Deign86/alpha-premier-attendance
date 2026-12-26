@@ -1159,6 +1159,8 @@ function friendlyScanError(code: string, message: string): ScanErrorCopy {
     case "INACTIVE_USER":
     case "USER_INACTIVE":
       return { title: "Card inactive", hint: "Please see an admin to turn this card back on." };
+    case "INTERNSHIP_FINISHED":
+      return { title: "Internship finished", hint: "This card no longer records time. Please see HR if that isn't right." };
     default:
       return { title: message, hint: null };
   }

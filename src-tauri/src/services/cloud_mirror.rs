@@ -43,10 +43,9 @@ const TABLES: &[(&str, &str, &[&str])] = &[
 
 /// The database as it was when Firebase became the main record.
 const KEPT_FILE: &str = "attendance-before-firebase.db";
-pub(crate) const DOCUMENTS_A_PAGE: usize = 300;
 /// Keystone's rules look the kiosk up once for each write, and Firestore
 /// allows a batch 20 such lookups. A larger batch could be refused whole.
-const WRITES_A_REQUEST: usize = 20;
+pub(crate) const WRITES_A_REQUEST: usize = 20;
 /// A pass sends at most this many requests, so a first backup takes a few
 /// passes instead of holding one for minutes.
 const REQUESTS_A_PASS: usize = 60;
@@ -116,7 +115,7 @@ fn document_id(key: &str) -> String {
     if id.is_empty() { "~".into() } else { id }
 }
 
-fn firestore_value(value: &serde_json::Value) -> serde_json::Value {
+pub(crate) fn firestore_value(value: &serde_json::Value) -> serde_json::Value {
     match value {
         serde_json::Value::Null => serde_json::json!({"nullValue": null}),
         serde_json::Value::Bool(flag) => serde_json::json!({"booleanValue": flag}),
@@ -300,29 +299,6 @@ async fn make_main_record(state: &AppState, client: &reqwest::Client, endpoints:
     settings::put(&state.db, key::CLOUD_MAIN_RECORD_SINCE, &now, &now).await
 }
 
-async fn documents(client: &reqwest::Client, endpoints: &Endpoints, id_token: &str, set: &str) -> Result<Vec<serde_json::Value>, Answer> {
-    let mut found = Vec::new();
-    let mut page = String::new();
-    loop {
-        let mut request = client
-            .get(format!("{}/{}", endpoints.register, collection(set)))
-            .bearer_auth(id_token)
-            .query(&[("pageSize", DOCUMENTS_A_PAGE.to_string())]);
-        if !page.is_empty() {
-            request = request.query(&[("pageToken", page.as_str())]);
-        }
-        let body = match ask(request).await {
-            Answer::Ok(body) => body,
-            other => return Err(other),
-        };
-        found.extend(body.get("documents").and_then(|d| d.as_array()).into_iter().flatten().filter_map(|d| d.get("fields").cloned()));
-        match body.get("nextPageToken").and_then(|t| t.as_str()).filter(|t| !t.is_empty()) {
-            Some(next) => page = next.to_string(),
-            None => return Ok(found),
-        }
-    }
-}
-
 fn bind<'q>(query: sqlx::query::Query<'q, sqlx::Sqlite, sqlx::sqlite::SqliteArguments<'q>>, value: &serde_json::Value) -> sqlx::query::Query<'q, sqlx::Sqlite, sqlx::sqlite::SqliteArguments<'q>> {
     let text = |name: &str| value.get(name).and_then(|v| v.as_str()).map(str::to_string);
     if let Some(whole) = value.get("integerValue") {
@@ -350,8 +326,8 @@ async fn rebuild_if_new(state: &AppState, client: &reqwest::Client, endpoints: &
     }
     let mut fetched = Vec::new();
     for set in every_set() {
-        match documents(client, endpoints, id_token, &set).await {
-            Ok(found) => fetched.push((set, found)),
+        match firebase::documents(client, endpoints, id_token, &collection(&set)).await {
+            Ok(found) => fetched.push((set, found.into_iter().map(|(_, fields)| fields).collect::<Vec<_>>())),
             Err(Answer::Unreachable) => return Err(problem(state, UNREACHABLE).await),
             Err(_) => return Err(problem(state, NOT_READABLE).await),
         }

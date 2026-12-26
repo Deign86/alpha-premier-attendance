@@ -211,6 +211,15 @@ struct DtrRosterEntry {
     toks: Vec<String>,
 }
 
+/// What the sheet has for one person.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum TabMatch {
+    One(String),
+    /// No tab, or only one that could as well be someone else's.
+    NoneOfTheirOwn,
+    Several,
+}
+
 impl DtrMatchIndex {
     fn build(tab_titles: &[String], all_users: &[(String, String)]) -> Self {
         Self {
@@ -239,11 +248,21 @@ impl DtrMatchIndex {
     /// name is still tokenized fresh per call (the pending table can hold
     /// a stale spelling), only tabs + other roster names come from cache.
     fn resolve(&self, user_id: &str, full_name: &str) -> Option<String> {
+        match self.find(user_id, full_name) {
+            TabMatch::One(title) => Some(title),
+            TabMatch::NoneOfTheirOwn | TabMatch::Several => None,
+        }
+    }
+
+    /// `resolve`, saying why there is no tab.
+    fn find(&self, user_id: &str, full_name: &str) -> TabMatch {
         let user_toks = split_tokens(full_name);
         // Suffix-stripped core drives last-token and coverage; a name that
         // is nothing but suffixes cannot resolve.
         let core_toks: Vec<String> = strip_name_suffix(&user_toks).to_vec();
-        let last = core_toks.last()?.clone();
+        let Some(last) = core_toks.last().cloned() else {
+            return TabMatch::NoneOfTheirOwn;
+        };
         let mut candidates: Vec<String> = Vec::new();
         for tab in &self.tabs {
             if tab.skippable {
@@ -258,7 +277,7 @@ impl DtrMatchIndex {
                     .iter()
                     .any(|other| other.id != user_id && other.toks.contains(&tab.toks[0]));
                 if collides {
-                    return None;
+                    return TabMatch::NoneOfTheirOwn;
                 }
                 candidates.push(tab.title.clone());
                 continue;
@@ -276,15 +295,14 @@ impl DtrMatchIndex {
                 tab_covered_by_user(&tab.toks, strip_name_suffix(&other.toks))
             });
             if collides {
-                return None;
+                return TabMatch::NoneOfTheirOwn;
             }
             candidates.push(tab.title.clone());
         }
-        if candidates.len() == 1 {
-            candidates.into_iter().next()
-        } else {
-            None
+        if candidates.len() > 1 {
+            return TabMatch::Several;
         }
+        candidates.pop().map_or(TabMatch::NoneOfTheirOwn, TabMatch::One)
     }
 
     /// Indexed overlap: same semantics as `tab_name_overlaps_user`.
@@ -1988,6 +2006,64 @@ pub async fn fetch_tab_meta(
                 .collect()
         })
         .unwrap_or_default())
+}
+
+const SHEETS_API: &str = "https://sheets.googleapis.com/v4/spreadsheets";
+/// Tabs read in one request; each adds its name to the address.
+const TABS_A_REQUEST: usize = 50;
+
+/// An intern's tab as it is now: what it is called and its cells, columns A to J. Numbers come as they are
+/// worked out, not as their cell rounds them; dates come as the cell shows them.
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) struct InternTab {
+    pub(crate) user_id: String,
+    pub(crate) found: TabMatch,
+    pub(crate) rows: Vec<Vec<String>>,
+}
+
+/// The tab of each of `interns` (user id and name), read and never written.
+pub(crate) async fn read_intern_tabs(
+    state: &AppState,
+    client: &reqwest::Client,
+    token: &str,
+    spreadsheet_id: &str,
+    interns: &[(String, String)],
+) -> Result<Vec<InternTab>, String> {
+    let titles = titles_of(&fetch_tab_meta(client, token, spreadsheet_id).await?);
+    // Those asked for who are no longer active count too: a tab that could be theirs is nobody else's.
+    let mut roster = active_roster(state).await?;
+    roster.extend(interns.iter().filter(|(user_id, _)| !roster_has(&roster, user_id)).cloned().collect::<Vec<_>>());
+    let index = DtrMatchIndex::build(&titles, &roster);
+    let mut tabs: Vec<InternTab> = interns
+        .iter()
+        .map(|(user_id, full_name)| InternTab { user_id: user_id.clone(), found: index.find(user_id, full_name), rows: Vec::new() })
+        .collect();
+    fill_tab_rows(client, token, &format!("{SHEETS_API}/{spreadsheet_id}"), &mut tabs).await?;
+    Ok(tabs)
+}
+
+async fn fill_tab_rows(client: &reqwest::Client, token: &str, spreadsheet: &str, tabs: &mut [InternTab]) -> Result<(), String> {
+    let mut found: Vec<(&mut Vec<Vec<String>>, String)> = tabs
+        .iter_mut()
+        .filter_map(|tab| match &tab.found {
+            TabMatch::One(title) => Some((&mut tab.rows, format!("{}!A:J", quote_tab(title)))),
+            TabMatch::NoneOfTheirOwn | TabMatch::Several => None,
+        })
+        .collect();
+    for some in found.chunks_mut(TABS_A_REQUEST) {
+        let ranges: Vec<String> = some.iter().map(|(_, range)| format!("ranges={}", urlencoding::encode(range))).collect();
+        let url = format!(
+            "{spreadsheet}/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=FORMATTED_STRING&{}",
+            ranges.join("&")
+        );
+        let answer = dtr_get_json(client, token, url).await?;
+        // Google answers the ranges in the order they were asked for.
+        let answered = answer.get("valueRanges").and_then(|v| v.as_array()).filter(|v| v.len() == some.len()).ok_or(GOOGLE_REQUEST_FAILED)?;
+        for ((rows, _), values) in some.iter_mut().zip(answered) {
+            **rows = rows_from_values(values);
+        }
+    }
+    Ok(())
 }
 
 fn titles_of(meta: &[DtrTabMeta]) -> Vec<String> {
@@ -3913,6 +3989,33 @@ mod tests {
             }
         });
         format!("http://{addr}/values/Fake!A:F")
+    }
+
+    #[tokio::test]
+    async fn intern_tabs_are_read_in_one_request_and_each_keeps_its_own_cells() {
+        let hits = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let body = r#"{"valueRanges":[{"values":[["","","","","","","","COMPLETED HOURS:","",195.5]]},{}]}"#;
+        let answer = format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
+        let short = answer.replace("},{}]}", "}]}  ");
+        let url = serve_scripted(vec![answer, short], hits.clone());
+        let tab = |id: &str, found: TabMatch| InternTab { user_id: id.into(), found, rows: Vec::new() };
+        let mut tabs = vec![tab("1", TabMatch::One("DELA CRUZ JUAN".into())), tab("2", TabMatch::NoneOfTheirOwn), tab("3", TabMatch::One("O'NEIL ANA".into()))];
+        fill_tab_rows(&test_client(), "t", &url, &mut tabs).await.unwrap();
+        assert_eq!(tabs[0].rows[0][9], "195.5");
+        assert!(tabs[1].rows.is_empty() && tabs[2].rows.is_empty());
+        assert_eq!(hits.load(std::sync::atomic::Ordering::SeqCst), 1);
+        // An answer for fewer tabs than were asked for could give one intern another's hours: it is refused.
+        assert!(fill_tab_rows(&test_client(), "t", &url, &mut tabs).await.is_err());
+    }
+
+    #[test]
+    fn a_missing_tab_is_told_apart_from_two_with_the_same_name() {
+        let roster = vec![("1".to_string(), "Juan Dela Cruz".to_string()), ("2".to_string(), "Ana Reyes".to_string()), ("3".to_string(), "Ana Santos".to_string())];
+        let find = |titles: &[&str], id: &str, name: &str| DtrMatchIndex::build(&titles.iter().map(|t| t.to_string()).collect::<Vec<_>>(), &roster).find(id, name);
+        assert_eq!(find(&["DELA CRUZ JUAN"], "1", "Juan Dela Cruz"), TabMatch::One("DELA CRUZ JUAN".into()));
+        assert_eq!(find(&["TEMPLATE"], "1", "Juan Dela Cruz"), TabMatch::NoneOfTheirOwn);
+        assert_eq!(find(&["DELA CRUZ JUAN", "CRUZ JUAN"], "1", "Juan Dela Cruz"), TabMatch::Several);
+        assert_eq!(find(&["ANA"], "2", "Ana Reyes"), TabMatch::NoneOfTheirOwn, "a tab two people could own is neither's");
     }
 
     fn batch_plan(tab: &str, row_1based: usize, fill: &str) -> DtrPushPlan {

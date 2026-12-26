@@ -18,7 +18,7 @@
 
 use crate::services::firebase::{ask, http, Answer, CountRefusal, Endpoints, SignInRefusal};
 use crate::services::settings::{self, key};
-use crate::services::{cloud_mirror, firebase, users};
+use crate::services::{cloud_mirror, firebase, intern_hours, last_days, users};
 use crate::state::AppState;
 use sqlx::SqlitePool;
 use std::collections::BTreeSet;
@@ -161,6 +161,14 @@ pub async fn run_once(state: &AppState, endpoints: Option<&Endpoints>) -> Result
     if let Err(problem) = cloud_mirror::push(state, &client, endpoints, &id_token).await {
         log::warn!("cloud backup pass failed: {problem}");
     }
+    // The two lists that connect the APG systems an intern passes through, each on its own too.
+    let now = chrono::Utc::now();
+    if let Err(problem) = last_days::apply(state, &client, endpoints, &id_token, now).await {
+        log::warn!("interns' last days not read: {problem}");
+    }
+    if let Err(problem) = intern_hours::send(state, &client, endpoints, &id_token, now).await {
+        log::warn!("interns' hours not sent: {problem}");
+    }
     match pulled {
         Ok(summary) => Ok(summary),
         Err(problem) => Err(note_problem(&state.db, &problem).await),
@@ -190,7 +198,7 @@ struct Issued {
 }
 
 /// `APG-2026-126`: the same shape the register's rules hold a number to.
-fn is_id_number(number: &str) -> bool {
+pub(crate) fn is_id_number(number: &str) -> bool {
     let mut parts = number.split('-');
     let digits = |part: Option<&str>, min: usize, max: usize| {
         part.is_some_and(|p| (min..=max).contains(&p.len()) && p.bytes().all(|b| b.is_ascii_digit()))
@@ -410,6 +418,8 @@ pub(crate) mod tests {
         // Two requests: the records, then what is kept apart (the intern's account number), on its own.
         let mut expected = vec!["token", "count", "backup", "backup"];
         expected.extend(["own"; 11]);
+        // The interns' last days, once in 15 minutes. Their hours are not sent: there is no sheet here to read.
+        expected.push("own");
         expected.extend(["token", "count"]);
         assert_eq!(std::mem::take(&mut fake.lock().unwrap().asked), expected);
 
