@@ -119,9 +119,11 @@ export function createApp(options: CreateAppOptions): express.Express {
     const rawBody: unknown = req.body;
     let rfidUid = '';
     let source: ScanRequest['source'] = 'RFID';
+    let targetUserId: string | undefined;
+    let reason: string | undefined;
     if (rawBody && Object.prototype.toString.call(rawBody) === '[object Object]' && !Array.isArray(rawBody)) {
       // SAFETY: Checked that rawBody is a non-null object
-      const bodyObj = rawBody as { rfidUid?: unknown; source?: unknown };
+      const bodyObj = rawBody as { rfidUid?: unknown; source?: unknown; targetUserId?: unknown; reason?: unknown };
       if (Object.prototype.toString.call(bodyObj.rfidUid) === '[object String]') {
         // SAFETY: Checked that rfidUid is a string
         rfidUid = bodyObj.rfidUid as string;
@@ -129,8 +131,10 @@ export function createApp(options: CreateAppOptions): express.Express {
       if (bodyObj.source === 'RFID' || bodyObj.source === 'MANUAL_TEST') {
         source = bodyObj.source;
       }
+      targetUserId = asString(bodyObj.targetUserId) || undefined;
+      reason = asString(bodyObj.reason) || undefined;
     }
-    const result = await attendance.scan({ rfidUid, source }, req.requestId);
+    const result = await attendance.scan({ rfidUid, source, targetUserId, reason }, req.requestId);
     if ('error' in result) res.status(statusForError(result.error.code)).json(result);
     else res.status(200).json(result);
   };
