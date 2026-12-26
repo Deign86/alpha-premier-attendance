@@ -138,8 +138,8 @@ async fn cloud_backup_rebuilds_a_new_kiosk_from_firebase_and_never_fills_one_tha
 
     // A new computer, signed in with the kiosk's account: before the rules allow reading back, it says so and stays empty.
     let (second, second_temp) = kiosk("rebuild-second").await;
-    sign_in(&second, Some(&endpoints), "kiosk@example.test", PASSWORD).await.unwrap();
     fake.lock().unwrap().refuse_reading_back = Some(403);
+    sign_in(&second, Some(&endpoints), "kiosk@example.test", PASSWORD).await.unwrap();
     run_once(&second, Some(&endpoints)).await.unwrap();
     assert_eq!(status(&second).await.problem.as_deref(), Some(NOT_READABLE));
     assert!(everything(&second).await.iter().all(|(name, _)| !name.starts_with("users/")));
@@ -170,5 +170,63 @@ async fn cloud_backup_rebuilds_a_new_kiosk_from_firebase_and_never_fills_one_tha
     second.db.close().await;
     let _ = std::fs::remove_dir_all(&third_temp);
     let _ = std::fs::remove_dir_all(&second_temp);
+    close(first, first_temp, server).await;
+}
+
+/// The same, with the ID register as it is in the office: it lists the very interns whose records are in Firebase.
+#[tokio::test]
+async fn cloud_backup_rebuilds_a_new_kiosk_whose_interns_are_in_the_id_register() {
+    let (first, first_temp) = kiosk("register-first").await;
+    add_user(&first, "APG-2026-101", "ABCD0001", "Juan Dela Cruz").await;
+    add_user(&first, "APG-2026-102", "ABCD0002", "Ana Reyes").await;
+    let tap = scan_rfid_impl(None, &first, serde_json::json!({"rfidUid": "ABCD0001", "source": "RFID"})).await.unwrap();
+    assert_eq!(tap["success"], true, "{tap}");
+    let fake = register(vec![intern("APG-2026-101", "Juan Dela Cruz"), intern("APG-2026-102", "Ana Reyes")]);
+    let (endpoints, server) = serve(fake.clone()).await;
+    sign_in(&first, Some(&endpoints), "kiosk@example.test", PASSWORD).await.unwrap();
+    run_once(&first, Some(&endpoints)).await.unwrap();
+    let original = everything(&first).await;
+    let in_firebase = |id: &str| fake.lock().unwrap().stored[&format!("att_users/{id}")]["rfid_uid"]["stringValue"].as_str().unwrap().to_string();
+    assert_eq!(in_firebase("APG-2026-101"), "ABCD0001");
+
+    // The front desk computer is replaced by an empty one, and a third intern got an ID while there was none. While its
+    // records cannot be read, at sign-in and on later passes, it adds nobody and sends nothing.
+    let (second, second_temp) = kiosk("register-second").await;
+    fake.lock().unwrap().cards.push(intern("APG-2026-103", "Luis Garcia"));
+    fake.lock().unwrap().written.clear();
+    fake.lock().unwrap().refuse_reading_back = Some(403);
+    sign_in(&second, Some(&endpoints), "kiosk@example.test", PASSWORD).await.unwrap();
+    run_once(&second, Some(&endpoints)).await.unwrap();
+    let people: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM users").fetch_one(&second.db).await.unwrap();
+    assert_eq!((people, fake.lock().unwrap().written.len()), (0, 0));
+    assert_eq!(status(&second).await.problem.as_deref(), Some(NOT_READABLE), "Admin → System says why");
+
+    // Once they can, the records come back first, then the new intern is added.
+    fake.lock().unwrap().refuse_reading_back = None;
+    run_once(&second, Some(&endpoints)).await.unwrap();
+    assert_eq!(status(&second).await.problem, None);
+
+    let cards = [card_of(&second, "APG-2026-101").await, card_of(&second, "APG-2026-102").await];
+    let days: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM attendance").fetch_one(&second.db).await.unwrap();
+    let kept = [in_firebase("APG-2026-101"), in_firebase("APG-2026-102")];
+    assert_eq!(kept, ["ABCD0001", "ABCD0002"], "the card numbers in Firebase were overwritten");
+    assert_eq!(cards, [Some("ABCD0001".to_string()), Some("ABCD0002".to_string())], "the new kiosk does not know the cards");
+    assert_eq!(days, 1);
+    assert_eq!(card_of(&second, "APG-2026-103").await.as_deref(), Some("PENDING-APG-2026-103"));
+    let rebuilt = everything(&second).await;
+    for row in &original {
+        assert!(rebuilt.contains(row), "{} did not arrive as it was", row.0);
+    }
+    second.db.close().await;
+    let _ = std::fs::remove_dir_all(&second_temp);
+
+    // The most usual way: everything works, and signing in is enough.
+    let (third, third_temp) = kiosk("register-third").await;
+    sign_in(&third, Some(&endpoints), "kiosk@example.test", PASSWORD).await.unwrap();
+    assert_eq!(card_of(&third, "APG-2026-101").await.as_deref(), Some("ABCD0001"));
+    run_once(&third, Some(&endpoints)).await.unwrap();
+    assert_eq!(in_firebase("APG-2026-101"), "ABCD0001");
+    third.db.close().await;
+    let _ = std::fs::remove_dir_all(&third_temp);
     close(first, first_temp, server).await;
 }

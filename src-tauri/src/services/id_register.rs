@@ -111,7 +111,22 @@ pub async fn sign_in(
     forget(&state.db, key::ID_REGISTER_PROBLEM).await;
     // A different account may see a different register: read it in full once.
     forget(&state.db, key::ID_REGISTER_COUNT).await;
+    if !has_its_records(state, &client, endpoints, &id_token).await {
+        return Ok(PullSummary::default());
+    }
     pull(state, &client, endpoints, &id_token).await
+}
+
+/// Whether this kiosk has its own records: a new computer gets them back from Firebase here. Until it has, no intern is
+/// added from the register and nothing is sent. The problem is on the backup's line, and the next pass tries again.
+async fn has_its_records(state: &AppState, client: &reqwest::Client, endpoints: &Endpoints, id_token: &str) -> bool {
+    match cloud_mirror::rebuild_if_new(state, client, endpoints, id_token).await {
+        Ok(()) => true,
+        Err(problem) => {
+            log::warn!("this kiosk's records not restored: {problem}");
+            false
+        }
+    }
 }
 
 /// Forget the sign-in. The numbers already seen are kept, so signing in again
@@ -155,6 +170,9 @@ pub async fn run_once(state: &AppState, endpoints: Option<&Endpoints>) -> Result
     let rotated = text("refresh_token");
     if !rotated.is_empty() && rotated != refresh_token {
         settings::put(&state.db, key::ID_REGISTER_TOKEN, &rotated, &chrono::Utc::now().to_rfc3339()).await?;
+    }
+    if !has_its_records(state, &client, endpoints, &id_token).await {
+        return Ok(PullSummary::default());
     }
     let pulled = pull(state, &client, endpoints, &id_token).await;
     // The backup has its own problem line; a pull that failed does not stop it, nor the other way round.
@@ -408,8 +426,12 @@ pub(crate) mod tests {
         let fake = register(vec![intern("APG-2026-126", "Juan Dela Cruz")]);
         let (endpoints, server) = serve(fake.clone()).await;
         sign_in(&state, Some(&endpoints), "kiosk@example.test", PASSWORD).await.unwrap();
-        // Signing in: the sign-in, a count to prove the account can read, then the first pull.
-        assert_eq!(std::mem::take(&mut fake.lock().unwrap().asked), vec!["signin", "count", "count", "list"]);
+        // Signing in: the sign-in, a count to prove the account can read, the 11 collections a new kiosk would get its
+        // records back from (none here), then the first pull.
+        let mut expected = vec!["signin", "count"];
+        expected.extend(["own"; 11]);
+        expected.extend(["count", "list"]);
+        assert_eq!(std::mem::take(&mut fake.lock().unwrap().asked), expected);
 
         // The first pass after signing in also sends the records, then counts each of the 11 collections once to
         // make Firebase the main record; with nothing changed, the next pass sends and counts nothing.
