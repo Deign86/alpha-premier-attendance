@@ -79,6 +79,16 @@ Exceptions: explain fully when asked to explain. Confirm before destructive acti
 
 ---
 
+### End-to-end tests
+Load the `e2e` skill (`.agents/skills/e2e`) before you write, run or debug one. The skill is the upstream text, kept unchanged; what is particular to this repo is here.
+- **What they cover**: `e2e/*.e2e.ts` drive the built client in Chromium the way a person does: the kiosk (`kiosk.e2e.ts`) and Admin (`admin.e2e.ts`). They run against the legacy Node server with records in memory. They do not run the shipped Rust backend: a change there still needs the Rust tests and the `verify-alpha-premier-attendance` skill.
+- **Run**: `npm run build:fast`, then `npm run test:e2e` (one file: `npx e2e run e2e/kiosk.e2e.ts`). The first time, `npx @e2e-dev/web install chromium`. A failure leaves `.e2e/results/<test>/trace.md`; read it before you change anything.
+- **Data**: made-up people only, registered by the `register` fixture in `e2e/support/people.ts`, each with a card number of their own. Never point the tests at Firebase, Google Sheets or an installed copy.
+- **Writing one**: exact locators by role, label or test id, and assertions on what the person sees. No `agent.*` steps (CI has no model key), no sleeps, no skips. A new kiosk or Admin flow gets a test here, and a bug fixed in one gets the test that would have caught it.
+- CI runs them inside the required `Frontend Quality & Tests` check.
+
+---
+
 ### Verification Workflow
 Run the narrowest relevant checks first, followed by required repository gates. Review the diff for dead code, unrequested complexity, type assertions without safety comments, and unnecessary dependencies.
 

@@ -35,6 +35,18 @@ describe('HTTP API', () => {
     expect(scan.body.action).toBe('TIME_IN');
   });
 
+  it('records attendance for the person an admin card picked', async () => {
+    const app = createApp({
+      sheets: new InMemorySheetsService([
+        { userId: 'u1', fullName: 'Ada', rfidUid: 'AABB', department: null, active: true },
+        { userId: 'ADMIN_CARD_AD01', fullName: 'Front Desk', rfidUid: 'AD01', department: 'Admin', active: true, cardType: 'ADMIN_ASSIST' },
+      ]),
+      config: { timezone: 'Asia/Manila', rfidAutoSubmitDelayMs: 500, resultResetDelayMs: 3000, scanCooldownMs: 10, rateLimitWindowMs: 60000, rateLimitMax: 100, port: 3001, corsOrigin: '*' },
+    });
+    const scan = await request(app).post('/api/attendance/scan').send({ rfidUid: 'AD01', source: 'ADMIN_ASSISTED_SCAN', targetUserId: 'u1', reason: 'Defective RFID card' }).expect(200);
+    expect(scan.body).toMatchObject({ action: 'TIME_IN', user: { userId: 'u1' }, attendance: { recordedBy: 'Front Desk', recordedReason: 'Defective RFID card' } });
+  });
+
   it('returns typed validation errors', async () => {
     const app = createApp({ sheets: new InMemorySheetsService(), config: { timezone: 'Asia/Manila', rfidAutoSubmitDelayMs: 500, resultResetDelayMs: 3000, scanCooldownMs: 10, rateLimitWindowMs: 60000, rateLimitMax: 100, port: 3001, corsOrigin: '*' } });
     const response = await request(app).post('/api/scan').send({ rfidUid: '', source: 'RFID' }).expect(400);
