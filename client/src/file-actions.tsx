@@ -66,7 +66,7 @@ export function GeneratedFileActions({ result, label = 'Generated file' }: FileA
             disabled={busy !== null}
             onClick={() => void run(() => openGeneratedFile(result.filePath!), 'open', 'File opened.')}
           >
-            {busy === 'open' ? 'Opening…' : <><ExternalLink size={15} /> Open file</>}
+            {busy === 'open' ? 'Opening…' : <><ExternalLink size={16} /> Open file</>}
           </button>
         )}
         {result.filePath && (
@@ -76,7 +76,7 @@ export function GeneratedFileActions({ result, label = 'Generated file' }: FileA
             disabled={busy !== null}
             onClick={() => void run(() => revealGeneratedFile(result.filePath!), 'reveal', 'File revealed in folder.')}
           >
-            {busy === 'reveal' ? 'Revealing…' : <><Search size={15} /> Show in folder</>}
+            {busy === 'reveal' ? 'Revealing…' : <><Search size={16} /> Show in folder</>}
           </button>
         )}
         {!result.filePath && result.directoryPath && (
@@ -86,12 +86,12 @@ export function GeneratedFileActions({ result, label = 'Generated file' }: FileA
             disabled={busy !== null}
             onClick={() => void run(() => openGeneratedDirectory(result.directoryPath!), 'dir', 'Folder opened.')}
           >
-            {busy === 'dir' ? 'Opening…' : <><FolderOpen size={15} /> Open folder</>}
+            {busy === 'dir' ? 'Opening…' : <><FolderOpen size={16} /> Open folder</>}
           </button>
         )}
         {(result.filePath || result.directoryPath) && (
           <button className="admin-button file-action" type="button" onClick={() => void copyPath()}>
-            <Copy size={15} /> Copy path
+            <Copy size={16} /> Copy path
           </button>
         )}
       </div>

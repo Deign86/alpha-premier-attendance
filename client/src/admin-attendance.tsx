@@ -439,7 +439,7 @@ export function AdminAttendance({
                 title={title}
                 onClick={toggle}
               >
-                <Icon size={14} aria-hidden="true" />
+                <Icon size={16} aria-hidden="true" />
                 {label} <span className="filter-count">{count}</span>
               </button>
             ))}
@@ -482,7 +482,7 @@ export function AdminAttendance({
             Today
           </button>
           <div className="search-input-wrap">
-            <Search size={15} aria-hidden="true" />
+            <Search size={16} aria-hidden="true" />
             <input
               type="search"
               className="input"
@@ -523,10 +523,10 @@ export function AdminAttendance({
           </div>
           <div className="table-batch-actions">
             <button className="admin-button" type="button" onClick={() => setBackdatedModalOpen(true)}>
-              <Plus size={15} aria-hidden="true" /> Add missed attendance
+              <Plus size={16} aria-hidden="true" /> Add missed attendance
             </button>
             <button className="admin-button" type="button" disabled={exporting || !ready} onClick={() => void exportWorkbook()}>
-              <Download size={15} aria-hidden="true" /> {exporting ? "Preparing..." : "Export CSV"}
+              <Download size={16} aria-hidden="true" /> {exporting ? "Preparing..." : "Export CSV"}
             </button>
           </div>
         </div>
@@ -759,7 +759,7 @@ function BackdatedAttendanceModal({
         <div className="assisted-modal-header">
           <div className="assisted-modal-title-wrap">
             <div className="assisted-modal-icon icon-purple" aria-hidden="true">
-              <CalendarPlus size={22} />
+              <CalendarPlus size={20} />
             </div>
             <div>
               <p className="section-kicker">Attendance override</p>
@@ -775,7 +775,7 @@ function BackdatedAttendanceModal({
             onClick={onClose}
             aria-label="Close dialog"
           >
-            <X size={18} />
+            <X size={20} />
           </button>
         </div>
 
@@ -1175,7 +1175,7 @@ function AttendanceEditRow({
               setValue("");
             }}
           >
-            <X size={13} />
+            <X size={16} />
           </button>
         ) : null}
       </div>
@@ -1203,7 +1203,7 @@ function AttendanceEditRow({
               className="badge badge-assisted"
               title={`Kiosk scan assisted by: ${row.recordedBy || "Admin"}${row.recordedReason ? ` (${row.recordedReason})` : ""}`}
             >
-              <UserCheck size={11} /> Assisted by {row.recordedBy || "Admin"}
+              <UserCheck size={16} /> Assisted by {row.recordedBy || "Admin"}
             </span>
           )}
           {row.source === "ADMIN_BACKDATED_ENTRY" && (
@@ -1211,7 +1211,7 @@ function AttendanceEditRow({
               className="badge badge-backdated"
               title={`Backdated manual entry by: ${row.recordedBy || "Admin"}${row.recordedReason ? ` — Reason: ${row.recordedReason}` : ""}`}
             >
-              <History size={11} /> Backdated by {row.recordedBy || "Admin"}{row.recordedReason ? ` — ${row.recordedReason}` : ""}
+              <History size={16} /> Backdated by {row.recordedBy || "Admin"}{row.recordedReason ? ` — ${row.recordedReason}` : ""}
             </span>
           )}
           {unsaved && <span className="unsaved-tag">Unsaved</span>}

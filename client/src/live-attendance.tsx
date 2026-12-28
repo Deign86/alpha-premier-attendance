@@ -190,7 +190,7 @@ export function LiveAttendance() {
           <Wifi size={16} aria-hidden="true" />
           LAN viewer
           <span className={`lan-state lan-state-${lan ? lan.state : "starting"}`}><i />{lan ? LAN_STATE_LABEL[lan.state] : "Checking…"}</span>
-          {lanNeedsCheck && <span className="live-lan-flag"><CircleAlert size={14} aria-hidden="true" />Check setup</span>}
+          {lanNeedsCheck && <span className="live-lan-flag"><CircleAlert size={16} aria-hidden="true" />Check setup</span>}
           <ChevronDown className="live-lan-chevron" size={16} aria-hidden="true" />
         </button>
       </div>
@@ -207,7 +207,7 @@ export function LiveAttendance() {
       {liveRows.length > 0 && (
         <div className="live-filters">
           <div className="search-input-wrap">
-            <Search size={15} aria-hidden="true" />
+            <Search size={16} aria-hidden="true" />
             <input
               ref={searchRef}
               type="search"

@@ -546,7 +546,7 @@ export function DatabasePanel() {
                             disabled={backupBusy}
                             onClick={() => setRestoreFile(backup.filePath)}
                           >
-                            <History size={14} aria-hidden="true" /> Restore
+                            <History size={16} aria-hidden="true" /> Restore
                           </button>
                           <button
                             className="admin-button"
@@ -554,7 +554,7 @@ export function DatabasePanel() {
                             disabled={backupBusy}
                             onClick={() => void downloadBackup(backup.filePath, backup.fileName)}
                           >
-                            <Download size={14} aria-hidden="true" /> Download
+                            <Download size={16} aria-hidden="true" /> Download
                           </button>
                         </div>
                       </li>
@@ -566,7 +566,7 @@ export function DatabasePanel() {
           </details>
         )}
         <button className="text-button db-guide-link" type="button" onClick={() => setGuideOpen(true)}>
-          <BookOpen size={14} aria-hidden="true" /> How to move to a new PC
+          <BookOpen size={16} aria-hidden="true" /> How to move to a new PC
         </button>
       </section>
 
@@ -588,7 +588,7 @@ export function DatabasePanel() {
             disabled={syncBusy || dtrSyncActive || dtrSyncEnabled === false}
             onClick={() => void syncInterns()}
           >
-            <RefreshCcw size={14} aria-hidden="true" /> Sync now
+            <RefreshCcw size={16} aria-hidden="true" /> Sync now
           </button>
           <label className="voice-toggle-label">
             <input
@@ -716,7 +716,7 @@ export function DatabasePanel() {
       {guideOpen && (
         <div className="confirm-backdrop" role="presentation">
           <section ref={guideRef} className="confirm-dialog db-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="db-guide-heading">
-            <BookOpen size={22} aria-hidden="true" />
+            <BookOpen size={20} aria-hidden="true" />
             <h2 id="db-guide-heading">Moving to the new front-desk PC</h2>
             <p>Three steps, and nothing is lost:</p>
             <ol className="db-steps">

@@ -9,7 +9,7 @@ export function NoticeLine({ notice, className = "" }: { notice: Notice | null; 
   if (!notice) return null;
   return (
     <p className={`notice is-${notice.tone} ${className}`.trim()} role={notice.tone === "error" ? "alert" : "status"}>
-      {notice.tone === "success" && <Check size={14} aria-hidden="true" />}
+      {notice.tone === "success" && <Check size={16} aria-hidden="true" />}
       <span>{notice.text}</span>
     </p>
   );

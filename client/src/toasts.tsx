@@ -56,10 +56,10 @@ export function Toasts() {
     <div className="toast-region" aria-live="polite" aria-relevant="additions" aria-atomic="false">
       {items.map((toast) => (
         <div className="toast" key={toast.id}>
-          <Check size={15} aria-hidden="true" />
+          <Check size={16} aria-hidden="true" />
           <span>{toast.text}</span>
           <button className="toast-close" type="button" aria-label={`Dismiss: ${toast.text}`} onClick={() => dismissToast(toast.id)}>
-            <X size={14} aria-hidden="true" />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
       ))}

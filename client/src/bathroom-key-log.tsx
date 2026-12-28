@@ -292,7 +292,7 @@ export function BathroomKeyLogPanel({
                 )}
               </label>
               <div className="search-input-wrap">
-                <Search size={15} />
+                <Search size={16} />
                 <input
                   id={`search-${genderKey.toLowerCase()}`}
                   data-testid={`bathroom-search-${genderKey.toLowerCase()}`}
@@ -400,7 +400,7 @@ export function BathroomKeyLogPanel({
                           aria-label={`Edit key log for ${log.fullName}`}
                           data-testid={`bathroom-log-edit-${log.logId}`}
                         >
-                          <Pencil size={13} style={{ marginRight: 4, verticalAlign: -1 }} />
+                          <Pencil size={16} style={{ marginRight: 4, verticalAlign: -1 }} />
                           Edit
                         </button>
                       </td>
@@ -451,7 +451,7 @@ export function BathroomKeyLogPanel({
 
       {loading && !status ? (
         <div style={{ textAlign: "center", padding: "40px", color: "var(--muted)" }}>
-          <LoaderCircle className="spin" size={24} style={{ margin: "0 auto 8px" }} />
+          <LoaderCircle className="spin" size={20} style={{ margin: "0 auto 8px" }} />
           Loading bathroom key log...
         </div>
       ) : (
@@ -556,7 +556,7 @@ function EditBathroomLogModal({
         <div className="assisted-modal-header">
           <div className="assisted-modal-title-wrap">
             <div className="assisted-modal-icon icon-purple" aria-hidden="true">
-              <KeyRound size={22} />
+              <KeyRound size={20} />
             </div>
             <div>
               <p className="section-kicker">Key Log Administration</p>
@@ -573,7 +573,7 @@ function EditBathroomLogModal({
             onClick={onClose}
             aria-label="Close dialog"
           >
-            <X size={18} />
+            <X size={20} />
           </button>
         </div>
 

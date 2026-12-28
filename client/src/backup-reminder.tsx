@@ -233,7 +233,7 @@ export function FridayBackupReminder({ users, now }: { users: readonly ReminderU
 
   return (
     <div className="backup-reminder" role="status">
-      <DatabaseBackup size={18} aria-hidden="true" />
+      <DatabaseBackup size={16} aria-hidden="true" />
       <p>It&apos;s Friday and everyone has timed out. Save this week&apos;s backup.</p>
       <div className="backup-reminder-actions">
         <button className="admin-button file-action-primary" type="button" disabled={backupRunning} onClick={() => void backUpNow()}>

@@ -67,7 +67,7 @@ export function TimeSortHeading({ label, order, onToggle }: { label: string; ord
     <th aria-sort={order === "newest" ? "descending" : "ascending"}>
       <button type="button" className="time-sort-button" title={sortAction(label, order)} onClick={onToggle}>
         {label}
-        <Arrow size={12} aria-hidden="true" />
+        <Arrow size={16} aria-hidden="true" />
       </button>
       <span className="time-sort-label">{label}</span>
     </th>
@@ -80,7 +80,7 @@ export function TimeOrderToggle({ column, order, onToggle }: { column: string; o
   return (
     <button type="button" className="time-order-toggle" title={sortAction(column, order)} onClick={onToggle}>
       {ORDER_LABEL[order]}
-      <Arrow size={12} aria-hidden="true" />
+      <Arrow size={16} aria-hidden="true" />
     </button>
   );
 }

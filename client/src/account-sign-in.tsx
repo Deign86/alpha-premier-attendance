@@ -67,7 +67,7 @@ export function AccountSignInPanel({ onUnlocked, onBack }: AccountSignInPanelPro
       </label>
       <NoticeLine notice={error ? { tone: 'error', text: error } : null} />
       <button className="submit-button setup-submit" type="submit" disabled={busy || !email.trim() || !password}>
-        {busy ? <LoaderCircle className="spin" size={17} aria-hidden="true" /> : <LockKeyhole size={17} aria-hidden="true" />} Sign in
+        {busy ? <LoaderCircle className="spin" size={16} aria-hidden="true" /> : <LockKeyhole size={16} aria-hidden="true" />} Sign in
       </button>
       <NoticeLine notice={notice ? { tone: 'success', text: notice } : null} />
       <button className="text-button" type="button" onClick={() => void forgot()} disabled={busy}>

@@ -370,7 +370,7 @@ export function VoiceSettingsPanel({ onSettingsChange }: VoiceSettingsPanelProps
               disabled={checkingStudio}
               onClick={() => void handleCheckVoiceStudio()}
             >
-              <PlugZap size={14} aria-hidden="true" />
+              <PlugZap size={16} aria-hidden="true" />
               {checkingStudio ? 'Checking…' : 'Test Connection'}
             </button>
           </div>
@@ -476,7 +476,7 @@ function InfoTip({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <span className="info-tip">
       <button type="button" className="info-tip-button" aria-label="More info" aria-describedby={id}>
-        <Info size={14} aria-hidden="true" />
+        <Info size={16} aria-hidden="true" />
       </button>
       <span className="info-tip-bubble" role="tooltip" id={id}>
         {children}

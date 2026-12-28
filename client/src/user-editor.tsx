@@ -581,7 +581,7 @@ export function UserEditor({
             {formDirty && <span className="unsaved-tag">Unsaved changes</span>}
           </div>
           <button className="icon-button" type="button" onClick={closeForm} aria-label="Close user form">
-            <X size={17} aria-hidden="true" />
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
         {editing && (
@@ -806,7 +806,7 @@ export function UserEditor({
                     </div>
                     <div className="photo-preview-actions" style={{ display: "flex", gap: "10px", marginTop: "8px" }}>
                       <label className="text-button" style={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                        <Upload size={14} /> Change photo
+                        <Upload size={16} /> Change photo
                         <input
                           type="file"
                           className="photo-input"
@@ -869,7 +869,7 @@ export function UserEditor({
                     />
                     {photoUploading ? (
                       <>
-                        <LoaderCircle size={25} className="spin" />
+                        <LoaderCircle size={20} className="spin" />
                         <strong>Uploading photo…</strong>
                       </>
                     ) : isDraggingPhoto ? (
@@ -880,11 +880,11 @@ export function UserEditor({
                       </>
                     ) : (
                       <>
-                        <ImagePlus size={25} />
+                        <ImagePlus size={20} />
                         <strong>Choose an ID photo</strong>
                         <small>JPG, PNG, or WebP - resized automatically</small>
                         <span className="photo-upload-link">
-                          <Upload size={14} /> Browse files
+                          <Upload size={16} /> Browse files
                         </span>
                       </>
                     )}
@@ -941,7 +941,7 @@ export function UserEditor({
               </button>
               {/* Stays on the page under the pop-up, so focus can come back to it when the form closes. */}
               <button className="admin-button add-user-button" type="button" onClick={openAddForm}>
-                <Plus size={15} aria-hidden="true" /> Add user
+                <Plus size={16} aria-hidden="true" /> Add user
               </button>
             </div>
           </div>
@@ -1041,7 +1041,7 @@ export function UserEditor({
         {loadStatus === "failed" && onRetry && <LoadFailed what="users" onRetry={onRetry} />}
         <div className="user-search-row">
           <div className="search-input-wrap">
-            <Search size={15} />
+            <Search size={16} />
             <input
               type="search"
               className="input"
@@ -1110,7 +1110,7 @@ export function UserEditor({
                     {user.cardType === "ADMIN_ASSIST" ? (
                       <div style={{ display: "flex", alignItems: "center" }}>
                         <div className="user-photo user-photo-admin-card" aria-label="Admin RFID Card" title="Admin RFID Card">
-                          <ShieldCheck size={18} />
+                          <ShieldCheck size={16} />
                         </div>
                         <div className="user-info-admin-card">
                           <span className="badge badge-admin-card">Admin RFID Card</span>

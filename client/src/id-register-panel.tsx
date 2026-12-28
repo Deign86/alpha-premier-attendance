@@ -119,7 +119,7 @@ export function IdRegisterPanel() {
           </label>
           {errorLine}
           <button className="admin-button" type="submit" disabled={busy || !email.trim() || !password}>
-            {busy && <LoaderCircle className="spin" size={15} aria-hidden="true" />} Sign in
+            {busy && <LoaderCircle className="spin" size={16} aria-hidden="true" />} Sign in
           </button>
         </form>
         {waitingLine}
@@ -136,7 +136,7 @@ export function IdRegisterPanel() {
           {status.lastCheckedAt ? ` · last checked ${formatDateTime(status.lastCheckedAt)}` : ''}
         </span>
         <button className="admin-button" type="button" disabled={busy} onClick={() => void run(idRegister.check)}>
-          {busy ? <LoaderCircle className="spin" size={15} aria-hidden="true" /> : <RefreshCw size={15} aria-hidden="true" />}
+          {busy ? <LoaderCircle className="spin" size={16} aria-hidden="true" /> : <RefreshCw size={16} aria-hidden="true" />}
           Check now
         </button>
       </div>
