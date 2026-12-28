@@ -151,7 +151,7 @@ export function SetupDialog(props: SetupDialogProps) {
         <div className="setup-dialog-header">
           <div className="setup-title-wrap">
             <div className="setup-icon" aria-hidden="true">
-              <ShieldCheck size={21} />
+              <ShieldCheck size={20} />
             </div>
             <div>
               <p className="section-kicker">Secure user mapping</p>
@@ -164,7 +164,7 @@ export function SetupDialog(props: SetupDialogProps) {
             onClick={props.onClose}
             aria-label="Close card setup"
           >
-            <X size={19} />
+            <X size={20} />
           </button>
         </div>
         {!props.token ? (
@@ -191,9 +191,9 @@ export function SetupDialog(props: SetupDialogProps) {
             submitLabel={
               <>
                 {props.busy ? (
-                  <LoaderCircle className="spin" size={17} />
+                  <LoaderCircle className="spin" size={16} />
                 ) : (
-                  <LockKeyhole size={17} />
+                  <LockKeyhole size={16} />
                 )}{" "}
                 Unlock setup
               </>
@@ -224,13 +224,13 @@ export function SetupDialog(props: SetupDialogProps) {
             />
             {props.busy && (
               <p className="setup-progress">
-                <LoaderCircle className="spin" size={15} /> Looking up card…
+                <LoaderCircle className="spin" size={16} /> Looking up card…
               </p>
             )}
             <NoticeLine notice={props.notice} />
             <div className="setup-footer">
               <span>
-                <UserRound size={15} />{" "}
+                <UserRound size={16} />{" "}
                 {/* A save clears the card ID and keeps the saved user; an expired session keeps both. */}
                 {!props.user ? "New card enrollment" : props.uid ? "Existing user" : "Ready for the next card"}
               </span>
@@ -247,7 +247,7 @@ export function SetupDialog(props: SetupDialogProps) {
           <form className="setup-form setup-form-save" onSubmit={props.onUpsert} ref={saveFormRef}>
             <SetupSteps current={3} />
             <div className="card-badge">
-              <CreditCard size={15} /> {props.uid}
+              <CreditCard size={16} /> {props.uid}
               <span>{props.user ? "Existing card" : "New card"}</span>
             </div>
             <p className="setup-copy">
@@ -454,7 +454,7 @@ export function SetupDialog(props: SetupDialogProps) {
                           alt="Uploaded ID preview"
                         />
                         <span className="photo-overlay">
-                          <Check size={17} /> Photo ready
+                          <Check size={16} /> Photo ready
                         </span>
                       </>
                     ) : isDraggingPhoto ? (
@@ -465,11 +465,11 @@ export function SetupDialog(props: SetupDialogProps) {
                       </>
                     ) : (
                       <>
-                        <ImagePlus size={25} />
+                        <ImagePlus size={20} />
                         <strong>Choose an ID photo</strong>
                         <small>JPG, PNG, or WebP - resized automatically</small>
                         <span className="photo-upload-link">
-                          <Upload size={14} /> Browse files
+                          <Upload size={16} /> Browse files
                         </span>
                       </>
                     )}
@@ -497,9 +497,9 @@ export function SetupDialog(props: SetupDialogProps) {
                 }
               >
                 {props.busy ? (
-                  <LoaderCircle className="spin" size={17} />
+                  <LoaderCircle className="spin" size={16} />
                 ) : (
-                  <Check size={17} />
+                  <Check size={16} />
                 )}{" "}
                 {props.form.cardType === "ADMIN_ASSIST" ? "Save admin card" : "Save user"}
               </button>

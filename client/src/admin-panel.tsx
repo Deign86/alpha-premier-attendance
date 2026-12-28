@@ -456,7 +456,7 @@ export function AdminPanel() {
             className={`admin-mode-btn ${adminMode === "attendance" ? "is-active" : ""}`}
             onClick={() => setAdminMode("attendance")}
           >
-            <CalendarCheck size={15} aria-hidden="true" />
+            <CalendarCheck size={16} aria-hidden="true" />
             {adminMode === "attendance" && <span className="admin-mode-label">Attendance</span>}
           </button>
           <button
@@ -468,7 +468,7 @@ export function AdminPanel() {
             className={`admin-mode-btn ${adminMode === "bathroom" ? "is-active" : ""}`}
             onClick={() => leaveSection(() => setAdminMode("bathroom"))}
           >
-            <KeyRound size={15} aria-hidden="true" />
+            <KeyRound size={16} aria-hidden="true" />
             {adminMode === "bathroom" && <span className="admin-mode-label">Bathroom Key Log</span>}
           </button>
         </div>

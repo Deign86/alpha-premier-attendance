@@ -88,7 +88,7 @@ export function LoadFailed({ what, onRetry, reason = null }: { what: string; onR
         Couldn&apos;t load {what}.{reason ? ` ${reason}` : ""}
       </span>
       <button className="text-button" type="button" onClick={onRetry}>
-        <RefreshCcw size={13} aria-hidden="true" /> Retry
+        <RefreshCcw size={16} aria-hidden="true" /> Retry
       </button>
     </p>
   );

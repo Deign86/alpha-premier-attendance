@@ -95,6 +95,8 @@
 *::-webkit-scrollbar-corner { background: var(--scrollbar-track); }
 
 * { box-sizing: border-box; }
+/* One line weight for every icon, as in every APG app. */
+.lucide { stroke-width: 1.75; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--black); overflow-x: clip; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
@@ -135,7 +137,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .kiosk-result { display: grid; justify-items: center; gap: 8px; text-align: center; width: min(640px, 100%); }
 .result-photo { display: block; width: min(250px, 44vw); margin: 0 0 8px; border: 3px solid var(--gold); border-radius: var(--radius-lg); background: var(--surface-raised); }
 .result-photo-full { height: auto; aspect-ratio: auto; object-fit: contain; }
-.result-name { margin: 0; color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: clamp(var(--fs-28), 4vw, var(--fs-40)); font-weight: 600; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+.result-name { margin: 0; color: var(--ink); font-family: 'Poppins', sans-serif; font-size: clamp(var(--fs-28), 4vw, var(--fs-40)); font-weight: 600; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
 .result-message { margin: 2px 0 0; max-width: 42ch; color: var(--muted); font-size: var(--fs-14); text-wrap: pretty; }
 .result-user-id { margin: 2px 0 0; color: var(--gold-bright); font-size: var(--fs-12); }
 
@@ -153,7 +155,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .result-time { display: grid; gap: 2px; }
 .result-time dt { color: var(--quiet); font-size: var(--fs-12); font-weight: 600; }
 /* Times use the header clock's face. */
-.result-time dd { margin: 0; color: var(--gold-bright); font-family: 'Orbitron', sans-serif; font-size: clamp(var(--fs-20), 3vw, var(--fs-28)); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.result-time dd { margin: 0; color: var(--gold-bright); font-family: 'Poppins', sans-serif; font-size: clamp(var(--fs-20), 3vw, var(--fs-28)); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .result-card.is-out .result-time dd { color: var(--ink); }
 .result-time.is-secondary dd, .result-card.is-out .result-time.is-secondary dd { color: var(--muted); font-size: clamp(var(--fs-16), 2vw, var(--fs-20)); }
 .result-card .result-meta { justify-content: flex-start; margin-top: 8px; }
@@ -216,7 +218,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .setup-dialog-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 20px; border-bottom: 1px solid var(--line); }
 .setup-title-wrap { display: flex; align-items: center; gap: 12px; }
 .setup-icon { display: grid; place-items: center; width: 38px; height: 38px; color: var(--gold-bright); background: #242015; border: 1px solid var(--gold-soft); border-radius: 50%; }
-.setup-dialog h2 { margin: 4px 0 0; color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); font-weight: 600; }
+.setup-dialog h2 { margin: 4px 0 0; color: var(--ink); font-family: 'Poppins', sans-serif; font-size: var(--fs-16); font-weight: 600; }
 .icon-button { width: 40px; height: 40px; color: var(--muted); background: transparent; border-radius: var(--radius-md); }
 .icon-button:hover { color: var(--ink); background: var(--surface-raised); }
 .setup-form { display: grid; gap: 12px; padding: 24px 24px 27px; }
@@ -320,7 +322,7 @@ td strong, td small { display: block; } td small { color: var(--quiet); margin-t
 .danger-button:hover { color: #d96b61; }
 .danger-button:disabled { opacity: .55; cursor: wait; }
 .admin-grid { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 28px; }
-.admin-form { padding: 20px; border: 1px solid var(--line); background: var(--surface); } .admin-form h2 { margin: 0 0 16px; font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); }
+.admin-form { padding: 20px; border: 1px solid var(--line); background: var(--surface); } .admin-form h2 { margin: 0 0 16px; font-family: 'Poppins', sans-serif; font-size: var(--fs-16); }
 @media (max-width: 700px) { .dashboard-shell { width: min(100% - 32px, 1220px); padding: 28px 0; } .dashboard-header { align-items: flex-start; flex-direction: column; } .admin-grid { grid-template-columns: 1fr; } }
 
 /* Scoped kiosk readability: keep the primary scanner readable without flattening admin hierarchy. */
@@ -345,7 +347,7 @@ td strong, td small { display: block; } td small { color: var(--quiet); margin-t
 .lan-panel { margin: 0 0 20px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
 .lan-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
 .lan-panel-head .section-kicker { margin: 0 0 6px; }
-.lan-panel-head h2 { margin: 0; color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); font-weight: 600; }
+.lan-panel-head h2 { margin: 0; color: var(--ink); font-family: 'Poppins', sans-serif; font-size: var(--fs-16); font-weight: 600; }
 .lan-state { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line-bright); border-radius: 999px; font-size: var(--fs-12); font-weight: 700; white-space: nowrap; }
 .lan-state i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--quiet); }
 .lan-state-running { color: var(--success); border-color: #4e825d; }
@@ -386,7 +388,7 @@ td strong, td small { display: block; } td small { color: var(--quiet); margin-t
 .db-steps li::marker { color: var(--gold-bright); font-weight: 700; }
 .db-steps strong { color: var(--ink); }
 .db-backup-list { margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); }
-.db-backup-list summary { display: flex; align-items: center; gap: 8px; padding: 12px 14px; color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: var(--fs-12); font-weight: 600; cursor: pointer; list-style: none; }
+.db-backup-list summary { display: flex; align-items: center; gap: 8px; padding: 12px 14px; color: var(--ink); font-family: 'Poppins', sans-serif; font-size: var(--fs-12); font-weight: 600; cursor: pointer; list-style: none; }
 .db-backup-list summary::-webkit-details-marker { display: none; }
 .db-backup-list summary::before { content: "▸"; color: var(--gold-bright); transition: transform 160ms ease; }
 .db-backup-list[open] > summary::before, .db-backup-month[open] > summary::before { transform: rotate(90deg); }
@@ -413,7 +415,7 @@ td strong, td small { display: block; } td small { color: var(--quiet); margin-t
 .db-guide-dialog code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: var(--fs-12); color: var(--gold-bright); overflow-wrap: anywhere; }
 .file-result-card { display: grid; gap: 8px; margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--line-bright); border-radius: var(--radius-md); background: var(--surface); }
 .file-result-label { margin: 0; color: var(--quiet); font-size: var(--fs-12); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-.file-result-name { margin: 0; color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: var(--fs-14); font-weight: 600; }
+.file-result-name { margin: 0; color: var(--ink); font-family: 'Poppins', sans-serif; font-size: var(--fs-14); font-weight: 600; }
 .file-result-path { margin: 0; color: var(--muted); font-size: var(--fs-12); line-height: 1.5; overflow-wrap: anywhere; word-break: break-word; }
 .file-result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .file-action { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; }
@@ -835,7 +837,7 @@ tr.selected-row td:first-child::before,
 /* Every payslip field in three groups: Employee, Earnings, Deductions */
 .payroll-breakdown-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
 .payroll-breakdown-fields section { padding: 10px 12px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); }
-.payroll-breakdown-fields h3 { margin: 0 0 8px; color: var(--gold-bright); font-family: 'Orbitron', sans-serif; font-size: var(--fs-12); letter-spacing: .05em; text-transform: uppercase; }
+.payroll-breakdown-fields h3 { margin: 0 0 8px; color: var(--gold-bright); font-family: 'Poppins', sans-serif; font-size: var(--fs-12); text-transform: uppercase; }
 .payroll-breakdown-fields dl { display: grid; gap: 4px; margin: 0; }
 .payroll-breakdown-fields dl > div { display: flex; justify-content: space-between; gap: 10px; font-size: var(--fs-12); }
 .payroll-breakdown-fields dt { color: var(--muted); }
@@ -906,12 +908,11 @@ tr.selected-row td:first-child::before,
 
 .payroll-deductions-heading {
   margin: 0;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: var(--fs-12);
   font-weight: 700;
   color: var(--gold-bright);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .payroll-deductions-table-wrap {
@@ -1065,7 +1066,7 @@ tr.selected-row td:first-child::before,
 
 .payroll-pdf-section h2 {
   margin: 0 0 14px;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: var(--fs-16);
   color: var(--ink);
 }
@@ -1073,16 +1074,16 @@ tr.selected-row td:first-child::before,
 .confirm-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, .78); backdrop-filter: blur(5px); }
 .confirm-dialog { width: min(500px, 100%); padding: 24px; color: var(--ink); border: 1px solid var(--gold-soft); border-top: 3px solid var(--gold); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-panel); }
 .confirm-dialog > svg { color: var(--gold-bright); }
-.confirm-dialog h2 { margin: 12px 0 8px; font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); }
+.confirm-dialog h2 { margin: 12px 0 8px; font-family: 'Poppins', sans-serif; font-size: var(--fs-16); }
 .confirm-dialog p { margin: 0; color: var(--muted); font-size: var(--fs-12); line-height: 1.55; }
 .confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 .edit-payroll-dialog { width: min(880px, 96vw); max-height: 90vh; overflow-y: auto; padding: 24px; color: var(--ink); border: 1px solid var(--gold-soft); border-top: 3px solid var(--gold); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-panel); }
-.edit-payroll-dialog h2 { margin: 0 0 4px; font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); color: var(--gold-bright); }
+.edit-payroll-dialog h2 { margin: 0 0 4px; font-family: 'Poppins', sans-serif; font-size: var(--fs-16); color: var(--gold-bright); }
 .edit-payroll-dialog p.modal-subtitle { margin: 0 0 16px; color: var(--muted); font-size: var(--fs-12); }
 .edit-payroll-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 @media (max-width: 720px) { .edit-payroll-grid { grid-template-columns: 1fr; } }
 .edit-payroll-section { background: rgba(0, 0, 0, .25); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--gold-soft); display: flex; flex-direction: column; gap: 10px; }
-.edit-payroll-section h3 { margin: 0 0 6px; font-size: var(--fs-14); font-family: 'Orbitron', sans-serif; color: var(--gold); border-bottom: 1px solid var(--gold-soft); padding-bottom: 6px; }
+.edit-payroll-section h3 { margin: 0 0 6px; font-size: var(--fs-14); font-family: 'Poppins', sans-serif; color: var(--gold); border-bottom: 1px solid var(--gold-soft); padding-bottom: 6px; }
 .edit-payroll-section label { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-12); color: var(--ink); }
 .edit-payroll-section input, .edit-payroll-section textarea { padding: 6px 10px; border-radius: var(--radius-md); border: 1px solid var(--gold-soft); background: var(--surface); color: var(--ink); font-size: var(--fs-14); }
 .edit-payroll-summary { margin-top: 16px; padding: 14px 16px; background: rgba(0, 0, 0, .35); border-radius: var(--radius-md); border: 1px solid var(--gold-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -2454,10 +2455,9 @@ textarea.input {
 .assisted-modal-header h3 {
   margin: 2px 0 0;
   color: var(--ink);
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: var(--fs-16);
   font-weight: 600;
-  letter-spacing: 0.02em;
 }
 
 .assisted-modal-subtitle {
@@ -3087,7 +3087,7 @@ textarea.input {
 
 .bathroom-card-title {
   margin: 0;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: var(--fs-16);
   font-weight: 600;
   color: var(--ink);
@@ -3125,11 +3125,10 @@ textarea.input {
 
 .history-header h4 {
   margin: 0;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: var(--fs-14);
   font-weight: 600;
   color: var(--gold-bright);
-  letter-spacing: 0.04em;
 }
 
 .history-count {
@@ -3153,10 +3152,9 @@ textarea.input {
 .bathroom-history-table th {
   text-align: left;
   padding: 10px 12px;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: var(--fs-12);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--quiet);
   border-bottom: 1px solid var(--line);
   background: #11120f;
@@ -3179,10 +3177,9 @@ textarea.input {
   display: inline-block;
   padding: 3px 8px;
   border-radius: var(--radius-sm);
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: var(--fs-12);
   font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
 .key-badge.male {
@@ -3203,7 +3200,7 @@ textarea.input {
   border-radius: 999px;
   background: #262013;
   color: var(--gold-bright);
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 700;
   font-size: var(--fs-12);
   border: 1px solid var(--gold-soft);
@@ -3213,10 +3210,9 @@ textarea.input {
   display: inline-block;
   padding: 3px 8px;
   border-radius: var(--radius-sm);
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: var(--fs-12);
   font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
 .status-tag.tag-out {
@@ -3284,7 +3280,7 @@ textarea.input {
 
 /* "In office now" headcount for the front desk, styled like the reader pill. */
 .office-count { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; color: var(--gold-bright); border: 1px solid var(--gold-soft); border-radius: var(--radius-md); font-size: var(--fs-12); font-weight: 600; white-space: nowrap; }
-.office-count svg { width: 14px; height: 14px; }
+.office-count svg { width: 16px; height: 16px; }
 .office-count strong { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* The hint wraps as one sentence instead of splitting into two flex columns. */
@@ -3512,12 +3508,12 @@ textarea.input {
 /* index.html paints the body #0e0c09 inline so there is no white flash before CSS loads; the page needs the kiosk's darker base. */
 body:has(.live-shell) { background-color: #080807 !important; }
 
-/* Header: a glass card with the logo in a lit ring and an Orbitron, champagne-tinted title. */
+/* Header: a glass card with the logo in a lit ring and a champagne-tinted title. */
 .live-shell .dashboard-header { position: relative; padding: 24px 28px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-edge); border-radius: var(--radius-md); box-shadow: var(--glass-shadow); animation: kiosk-enter 600ms var(--ease-soft) backwards; }
 .live-shell .dashboard-brand-mark, .admin-shell .dashboard-brand-mark { box-sizing: border-box; width: 30px; height: 30px; padding: 4px; background: radial-gradient(circle at 50% 35%, rgba(225, 196, 119, .16), rgba(198, 162, 84, .03) 70%); border: 1px solid rgba(225, 196, 119, .4); border-radius: 50%; }
 .live-shell .dashboard-brand-name, .admin-shell .dashboard-brand-name { font-size: var(--fs-14); }
 .live-shell .dashboard-header .section-kicker { letter-spacing: .14em; }
-.live-shell .dashboard-header h1 { font-family: 'Orbitron', sans-serif; font-size: var(--fs-20); font-weight: 600; line-height: 1.2; letter-spacing: .02em; text-wrap: balance; }
+.live-shell .dashboard-header h1 { font-family: 'Poppins', sans-serif; font-size: var(--fs-20); font-weight: 600; line-height: 1.2; text-wrap: balance; }
 .live-shell .dashboard-header .section-description { max-width: none; font-size: var(--fs-14); }
 /* Scanner and Admin: icons and words in a row (quiet text links since overhaul 2: "Admin, overhaul 2" at the end of the
    file). */
@@ -3536,8 +3532,8 @@ body:has(.live-shell) { background-color: #080807 !important; }
 .live-shell .dashboard-status[data-state="stale"]::before { background: var(--danger); }
 .live-shell .live-lan-toggle { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 100%; min-height: 34px; padding: 6px 12px; color: var(--ink); background: rgba(0, 0, 0, .22); border: 1px solid var(--edge); border-radius: var(--radius-md); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); font-size: var(--fs-12); font-weight: 600; cursor: pointer; transition: border-color 180ms ease-out, background-color 180ms ease-out; }
 .live-shell .live-lan-toggle > svg:first-child { color: var(--gold-bright); }
-.live-shell .live-lan-toggle svg { width: 15px; height: 15px; }
-.live-shell .live-lan-flag svg { width: 13px; height: 13px; }
+.live-shell .live-lan-toggle svg { width: 16px; height: 16px; }
+.live-shell .live-lan-flag svg { width: 16px; height: 16px; }
 .live-shell .live-lan-toggle:hover, .live-shell .live-lan-toggle[aria-expanded="true"] { background-color: rgba(198, 162, 84, .08); border-color: var(--gold); }
 .live-shell .live-lan-toggle:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
 .live-shell .live-lan-toggle .lan-state { padding: 0; border: 0; font-size: inherit; }
@@ -3557,13 +3553,13 @@ body:has(.live-shell) { background-color: #080807 !important; }
 .live-shell .lan-actions { flex-wrap: wrap; }
 .live-shell .lan-panel :is(.admin-button, .text-button) { min-height: 34px; padding: 6px 12px; border-radius: var(--radius-md); font-size: var(--fs-12); }
 
-/* Table: a near-opaque glass panel; names in Orbitron, times in Poppins (readable digits), time in gold. */
+/* Table: a near-opaque glass panel; times, time in gold. */
 .live-shell .table-wrap { position: relative; margin: 0; background: linear-gradient(180deg, rgba(30, 28, 22, .86), rgba(13, 12, 10, .9)); border: 1px solid var(--glass-edge); border-radius: var(--radius-md); box-shadow: var(--glass-shadow); animation: kiosk-card-in 520ms var(--ease-soft) 160ms backwards; }
 .live-shell .table-wrap th { padding: 10px 12px; color: var(--gold); background: rgba(0, 0, 0, .18); border-bottom-color: var(--edge); font-size: var(--fs-12); font-weight: 600; letter-spacing: .1em; }
 .live-shell .table-wrap td { padding: 8px 12px; border-bottom-color: var(--edge-soft); font-size: var(--fs-12); }
 .live-shell tbody tr:last-child td { border-bottom: 0; }
 .live-shell tbody tr:hover td { background: rgba(198, 162, 84, .05); }
-.live-shell td strong { font-family: 'Orbitron', sans-serif; font-size: var(--fs-12); font-weight: 600; letter-spacing: .01em; }
+.live-shell td strong { font-family: 'Poppins', sans-serif; font-size: var(--fs-12); font-weight: 600; }
 .live-shell td:first-child small { font-size: var(--fs-12); }
 .live-shell .table-wrap td:is(:nth-child(3), :nth-child(4)) { font-weight: 500; white-space: nowrap; }
 .live-shell .table-wrap td:nth-child(3) { color: var(--gold-bright); }
@@ -3673,7 +3669,7 @@ body:has(.live-shell) { background-color: #080807 !important; }
 /* Scan step: the card field reads like the kiosk reader, with a breathing "listening" dot. */
 .card-setup-dialog label[for="setup-card-uid"] { display: inline-flex; align-items: center; gap: 8px; }
 .card-setup-dialog label[for="setup-card-uid"]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold-bright); box-shadow: 0 0 10px rgba(225, 196, 119, .7); animation: kiosk-breathe 2.4s ease-in-out infinite alternate; }
-.card-setup-dialog #setup-card-uid { height: 56px; font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); letter-spacing: .06em; }
+.card-setup-dialog #setup-card-uid { height: 56px; font-family: 'Poppins', sans-serif; font-size: var(--fs-16); }
 
 /* Buttons: polished gold for the main action (also on the admin login and forms), quiet glass for the rest;
    disabled stays readable. */
@@ -3698,7 +3694,7 @@ body:has(.live-shell) { background-color: #080807 !important; }
 .setup-form-save > .setup-fields { grid-area: fields; }
 .setup-form-save > p[role="status"] { grid-area: msg; }
 .setup-form-save > .setup-footer { grid-area: footer; }
-.card-setup-dialog .card-badge { align-self: end; padding: 12px 14px; font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); letter-spacing: .05em; background: rgba(198, 162, 84, .08); border-color: var(--edge-strong); border-radius: var(--radius-md); }
+.card-setup-dialog .card-badge { align-self: end; padding: 12px 14px; font-family: 'Poppins', sans-serif; font-size: var(--fs-16); background: rgba(198, 162, 84, .08); border-color: var(--edge-strong); border-radius: var(--radius-md); }
 .card-setup-dialog .card-badge span { padding: 3px 10px; color: var(--gold-bright); background: rgba(0, 0, 0, .25); border: 1px solid var(--edge); border-radius: var(--radius-sm); font-family: 'Poppins', 'Segoe UI', sans-serif; font-size: var(--fs-14); font-weight: 600; letter-spacing: 0; }
 .card-setup-dialog .card-type-toggle { display: grid; gap: 8px; }
 .card-setup-dialog .setup-form-save .setup-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 220px; gap: 14px 16px; }
@@ -3770,13 +3766,13 @@ body:has(.live-shell) { background-color: #080807 !important; }
 body:has(.admin-shell) { background-color: #080807 !important; }
 /* The way back to the scanner: a small outlined button at the top left. */
 .admin-login > a { top: 24px; left: 0; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 6px 12px; border-width: 1px; border-style: solid; border-radius: var(--radius-md); font-size: var(--fs-12); font-weight: 600; text-decoration: none; }
-.admin-login > a svg { width: 15px; height: 15px; }
+.admin-login > a svg { width: 16px; height: 16px; }
 .admin-login > a:hover { transform: none; box-shadow: none; }
-/* Login and PIN reset: a glass card with the brand, an Orbitron title and one clear Unlock button. */
+/* Login and PIN reset: a glass card with the brand, a title and one clear Unlock button. */
 .admin-login form { position: relative; width: min(440px, 100%); padding: 28px 30px 20px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-edge); border-radius: var(--radius-md); box-shadow: var(--glass-shadow); animation: kiosk-card-in 460ms var(--ease-soft) backwards; }
 .admin-login .dashboard-brand { margin-bottom: 16px; }
 .admin-login .section-kicker { letter-spacing: .14em; }
-.admin-login h1 { margin: 6px 0 10px; font-family: 'Orbitron', sans-serif; font-size: var(--fs-20); font-weight: 600; letter-spacing: .02em; }
+.admin-login h1 { margin: 6px 0 10px; font-family: 'Poppins', sans-serif; font-size: var(--fs-20); font-weight: 600; }
 .admin-login label { margin: 12px 0 14px; font-size: var(--fs-12); font-weight: 600; }
 .admin-login .submit-button { width: 100%; }
 .admin-login form > .text-button { display: flex; margin: 6px auto 0; padding: 6px 12px; color: var(--gold-bright); border-radius: var(--radius-md); font-size: var(--fs-12); font-weight: 600; }
@@ -3817,7 +3813,7 @@ body:has(.admin-shell) { background-color: #080807 !important; }
 /* Section tabs: icons and plain words in their own glass bar (end of file); the gold thumb slides to the chosen one. */
 .admin-shell .admin-tabs { display: flex; flex: 0 1 auto; flex-wrap: wrap; min-width: 0; max-width: 100%; margin: 0; }
 .admin-shell .admin-tabs button { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 34px; padding: 6px 12px; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: var(--radius-md); font-size: var(--fs-12); font-weight: 600; white-space: nowrap; transition: color 180ms ease-out, background-color 180ms ease-out; }
-.admin-shell .admin-tabs button svg { width: 14px; height: 14px; color: var(--gold); }
+.admin-shell .admin-tabs button svg { width: 16px; height: 16px; color: var(--gold); }
 .admin-shell .admin-tabs button:hover { color: var(--ink); background: rgba(198, 162, 84, .07); }
 .admin-shell .admin-tabs button.is-active { color: #11100c; background: linear-gradient(180deg, rgba(255, 248, 225, .2), rgba(255, 248, 225, 0) 55%), linear-gradient(180deg, #d8b866, #c6a254 55%, #b08d46); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38); }
 .admin-shell .admin-tabs button.is-active svg { color: currentColor; }
@@ -3916,7 +3912,7 @@ body:has(.admin-shell) { background-color: #080807 !important; }
 .admin-shell .users-table-section tbody tr:last-child td { border-bottom: 0; }
 .admin-shell .users-table-section tbody tr:hover td { background: rgba(198, 162, 84, .045); }
 .admin-shell .users-table-section :is(th, td) input[type="checkbox"] { width: 16px; height: 16px; min-width: 16px; min-height: 16px; padding: 0; }
-.admin-shell .users-table-section td strong { font-family: 'Orbitron', sans-serif; font-size: var(--fs-12); font-weight: 600; letter-spacing: .01em; }
+.admin-shell .users-table-section td strong { font-family: 'Poppins', sans-serif; font-size: var(--fs-12); font-weight: 600; }
 .admin-shell .users-table-section td > :is(.user-photo, .user-photo-fallback) { float: left; width: 32px; height: 32px; margin: 1px 10px 0 0; }
 .admin-shell .users-table-section td:nth-child(3) { letter-spacing: .02em; white-space: nowrap; }
 .admin-shell .users-table-section .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: none; border: 0; font-size: var(--fs-12); font-weight: 600; letter-spacing: normal; white-space: nowrap; }
@@ -4019,7 +4015,7 @@ body:has(.admin-shell) { background-color: #080807 !important; }
 /* --- Pop-up windows: one design ------------------------------------------------ */
 /* Confirmations, Add missed attendance, Edit payroll, the payroll breakdown, the backup guide, Assisted attendance,
    Edit bathroom key log and the software update all share the registration pop-up's look: dark glass card, gold
-   edge and gleam, 8px corners, an Orbitron title, small muted text and equal-size buttons. Destructive
+   edge and gleam, 8px corners, a title, small muted text and equal-size buttons. Destructive
    confirmations turn coral, like the kiosk's "Card not registered" card. */
 
 /* Backdrops. Layering keeps forms under confirmations: card setup 10, user form 25, update 35, confirmations 40. */
@@ -4031,7 +4027,7 @@ body:has(.admin-shell) { background-color: #080807 !important; }
 .confirm-dialog, .edit-payroll-dialog, .assisted-modal, .setup-dialog.update-dialog { position: relative; color: var(--ink); background: linear-gradient(90deg, transparent 14%, var(--modal-edge, rgba(225, 196, 119, .8)) 50%, transparent 86%) top / 100% 1px no-repeat, linear-gradient(180deg, rgba(33, 30, 23, .98), rgba(13, 12, 10, .99)); border: 1px solid var(--edge); border-radius: var(--radius-lg); box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05); animation: kiosk-card-in 300ms cubic-bezier(.2, .7, .2, 1) backwards; }
 .confirm-dialog:not(.db-guide-dialog, .payroll-breakdown-dialog) { width: min(460px, 100%); padding: 20px 24px 20px; }
 /* Titles and text. */
-.confirm-dialog h2, .edit-payroll-dialog h2, .assisted-modal-header h3, .setup-dialog.update-dialog h2 { color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); font-weight: 600; letter-spacing: .02em; }
+.confirm-dialog h2, .edit-payroll-dialog h2, .assisted-modal-header h3, .setup-dialog.update-dialog h2 { color: var(--ink); font-family: 'Poppins', sans-serif; font-size: var(--fs-16); font-weight: 600; }
 .confirm-dialog > h2 { margin: 14px 0 6px; }
 .confirm-dialog p, .assisted-modal-subtitle, .edit-payroll-dialog p.modal-subtitle { color: var(--muted); font-size: var(--fs-12); line-height: 1.55; }
 .assisted-modal .section-kicker, .setup-dialog.update-dialog .section-kicker { letter-spacing: .14em; }
@@ -4140,7 +4136,7 @@ body:has(.admin-shell) { background-color: #080807 !important; }
 /* --- Bathroom Key Log (admin): header spacing and the Assign label -------------------------------------- */
 /* The date sits on the title's line. "Selected: …" sits apart from "Assign Key to Staff" instead of running into it. */
 .admin-shell .bathroom-header-controls { align-items: flex-end; }
-.admin-shell .bathroom-header-controls h2 { margin: 0 0 6px; color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: var(--fs-20); font-weight: 600; }
+.admin-shell .bathroom-header-controls h2 { margin: 0 0 6px; color: var(--ink); font-family: 'Poppins', sans-serif; font-size: var(--fs-20); font-weight: 600; }
 .bathroom-checkout-box > .field-label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
 
 /* --- Admin: header on the page, tabs and mode switch as two bars -------------------------------------------- */
@@ -4155,7 +4151,7 @@ body:has(.admin-shell) { background-color: #080807 !important; }
 .admin-title { min-width: 0; }
 .admin-title .dashboard-brand { margin: 0 0 6px; }
 .admin-title .section-kicker { margin: 0; letter-spacing: .14em; }
-.admin-title h1 { margin: 2px 0 1px; font-family: 'Orbitron', sans-serif; font-size: var(--fs-20); font-weight: 600; line-height: 1.2; letter-spacing: .02em; }
+.admin-title h1 { margin: 2px 0 1px; font-family: 'Poppins', sans-serif; font-size: var(--fs-20); font-weight: 600; line-height: 1.2; }
 .admin-title .section-description { margin: 0; font-size: var(--fs-14); line-height: 1.4; }
 .admin-header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 0; }
 .admin-shell .dashboard-header nav { width: auto; gap: 0; }
@@ -4335,7 +4331,7 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
 .admin-shell .attendance-day + span::before { content: "·"; margin-right: 10px; color: var(--quiet); }
 .admin-shell .attendance-table-wrap th { padding: 10px 12px; }
 .admin-shell .attendance-table-wrap td { padding: 8px 12px; font-size: var(--fs-12); vertical-align: middle; }
-.admin-shell .attendance-table-wrap td strong { font-family: 'Orbitron', sans-serif; font-size: var(--fs-12); font-weight: 600; letter-spacing: .01em; }
+.admin-shell .attendance-table-wrap td strong { font-family: 'Poppins', sans-serif; font-size: var(--fs-12); font-weight: 600; }
 .admin-shell .attendance-row > td:is(:nth-child(3), :nth-child(5)) { white-space: nowrap; overflow-wrap: normal; }
 .admin-shell .attendance-row .clamped-time-in-chip { border-radius: var(--radius-md); cursor: pointer; }
 .admin-shell .attendance-table-wrap .unsaved-tag { display: flex; width: max-content; margin: 4px 0 0; }
@@ -4477,8 +4473,8 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
 }
 
 /* Data and backup: two sections one after the other, Backups then Google Sheets, split by a hairline. Headings in
-   Orbitron at one size (System's "This PC" too); buttons in "Older admin pages: three button types". */
-.admin-shell :is(.db-section, .system-panel) h2 { margin: 0; color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); font-weight: 600; }
+   one size (System's "This PC" too); buttons in "Older admin pages: three button types". */
+.admin-shell :is(.db-section, .system-panel) h2 { margin: 0; color: var(--ink); font-family: 'Poppins', sans-serif; font-size: var(--fs-16); font-weight: 600; }
 .admin-shell .db-section + .db-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--edge-soft); }
 .admin-shell .db-section .db-action-group { gap: 8px 10px; margin-top: 12px; }
 .admin-shell :is(.db-panel, .system-panel) .voice-toggle-label { gap: 8px; font-size: var(--fs-12); }
@@ -4529,7 +4525,7 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
 
 /* System: one flat "This PC" card. The version beside Check for updates now, two tick boxes (each note sits just
    under its box), one card reader line, then the fold. */
-.admin-shell .system-panel { display: grid; justify-items: start; gap: 12px; }
+.admin-shell .system-panel { display: grid; justify-items: start; gap: 10px; margin-bottom: 12px; }
 .admin-shell .system-panel > .tech-details { justify-self: stretch; margin-top: 2px; }
 .admin-shell .system-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .admin-shell .system-version { color: var(--ink); font-size: var(--fs-12); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -4603,7 +4599,7 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
 .admin-shell .payroll-table :is(th, td) input[type="checkbox"] { width: 16px; height: 16px; min-width: 16px; min-height: 16px; padding: 0; }
 .admin-shell .payroll-table td.payroll-employee-cell { min-width: 192px; max-width: 240px; padding-inline: 4px 6px; white-space: normal; }
 .admin-shell .payroll-table td.payroll-status-cell { padding-inline: 4px; }
-.admin-shell .payroll-employee-cell strong { font-family: 'Orbitron', sans-serif; font-size: var(--fs-12); font-weight: 600; letter-spacing: .01em; line-height: 1.3; }
+.admin-shell .payroll-employee-cell strong { font-family: 'Poppins', sans-serif; font-size: var(--fs-12); font-weight: 600; line-height: 1.3; }
 .admin-shell .payroll-employee-cell small { margin-top: 3px; color: var(--quiet); font-size: var(--fs-12); letter-spacing: .02em; }
 .admin-shell .payroll-status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-12); font-weight: 600; white-space: nowrap; }
 .admin-shell .payroll-status::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -4644,7 +4640,7 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
    newest copy of each cutoff tagged "Latest". */
 .admin-shell .payroll-pdf-section { margin-top: 0; }
 .admin-shell .payroll-pdf-section h2 { margin: 0 0 10px; font-size: inherit; }
-.admin-shell .payroll-pdf-section h2 > button { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 8px 4px 6px; color: var(--ink); background: none; border: 0; border-radius: var(--radius-md); font-family: 'Orbitron', sans-serif; font-size: var(--fs-14); font-weight: 600; letter-spacing: .02em; cursor: pointer; }
+.admin-shell .payroll-pdf-section h2 > button { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 8px 4px 6px; color: var(--ink); background: none; border: 0; border-radius: var(--radius-md); font-family: 'Poppins', sans-serif; font-size: var(--fs-14); font-weight: 600; cursor: pointer; }
 .admin-shell .payroll-pdf-section h2 > button::before { content: "▸"; color: var(--gold-bright); font-family: 'Poppins', 'Segoe UI', sans-serif; transition: transform 160ms ease; }
 .admin-shell .payroll-pdf-section h2 > button[aria-expanded="true"]::before { transform: rotate(90deg); }
 .admin-shell .payroll-pdf-section h2 > button:hover { color: var(--gold-bright); background: rgba(198, 162, 84, .07); }
@@ -4982,7 +4978,7 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
 .kiosk-shell .bathroom-kiosk-card.is-in-use { --edge-light: var(--gold-bright); --glow: rgba(225, 196, 119, .6); background: linear-gradient(180deg, rgba(60, 50, 28, .76), rgba(20, 18, 13, .64)); border-color: rgba(198, 162, 84, .62); box-shadow: inset 0 1px 0 rgba(255, 236, 190, .12), 0 0 0 1px rgba(225, 196, 119, .08), 0 0 26px rgba(198, 162, 84, .16), 0 18px 44px rgba(0, 0, 0, .45); }
 .kiosk-shell .bathroom-kiosk-card .bathroom-card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; border: 0; }
 .kiosk-shell .bathroom-kiosk-card .bathroom-card-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.kiosk-shell .bathroom-kiosk-card .bathroom-card-title { margin: 0; color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); font-weight: 600; line-height: 1.25; }
+.kiosk-shell .bathroom-kiosk-card .bathroom-card-title { margin: 0; color: var(--ink); font-family: 'Poppins', sans-serif; font-size: var(--fs-16); font-weight: 600; line-height: 1.25; }
 .kiosk-shell .bathroom-kiosk-card .bathroom-card-subtitle { margin: 2px 0 0; color: var(--muted); font-size: var(--fs-12); }
 
 /* The key tile: gold for the male key, a soft rose for the female key. */
@@ -5008,7 +5004,7 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
 .kiosk-shell .available-prompt-box { --dash: rgba(152, 210, 168, .36); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px 16px; text-align: center; background: linear-gradient(90deg, var(--dash) 50%, transparent 0) 0 0 / 12px 1px repeat-x, linear-gradient(90deg, var(--dash) 50%, transparent 0) 0 100% / 12px 1px repeat-x, linear-gradient(0deg, var(--dash) 50%, transparent 0) 0 0 / 1px 12px repeat-y, linear-gradient(0deg, var(--dash) 50%, transparent 0) 100% 0 / 1px 12px repeat-y, rgba(0, 0, 0, .22); border-radius: var(--radius-md); animation: key-body-in 280ms var(--ease-soft) backwards, key-dash-march 1.6s steps(12) infinite; }
 .kiosk-shell .available-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 2px; color: var(--success); background: radial-gradient(circle, rgba(152, 210, 168, .2), rgba(152, 210, 168, 0) 68%); border-radius: 50%; }
 .kiosk-shell .available-icon svg { animation: key-float 3.6s ease-in-out infinite; }
-.kiosk-shell .available-main { margin: 0; color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); font-weight: 600; }
+.kiosk-shell .available-main { margin: 0; color: var(--ink); font-family: 'Poppins', sans-serif; font-size: var(--fs-16); font-weight: 600; }
 .kiosk-shell .available-sub { margin: 0; color: var(--muted); font-size: var(--fs-12); text-wrap: balance; }
 
 /* In use: "Currently with", the initials in a circle with a thin gold arc turning slowly round it (7s a turn), the
@@ -5016,11 +5012,11 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
 .kiosk-shell .active-holder-box { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 14px; background: rgba(0, 0, 0, .26); border: 1px solid var(--edge); border-radius: var(--radius-md); animation: key-body-in 280ms var(--ease-soft) backwards; }
 .kiosk-shell .active-holder-header { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .kiosk-shell .holder-text { min-width: 0; }
-.kiosk-shell .holder-avatar { position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 4px; color: #11100c; background: linear-gradient(180deg, #ecd28c, #b8944a); border-radius: 50%; font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); font-weight: 700; }
+.kiosk-shell .holder-avatar { position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 4px; color: #11100c; background: linear-gradient(180deg, #ecd28c, #b8944a); border-radius: 50%; font-family: 'Poppins', sans-serif; font-size: var(--fs-16); font-weight: 700; }
 .kiosk-shell .holder-avatar.female { color: #f2a8c6; background: #2a1820; box-shadow: inset 0 0 0 1px rgba(242, 168, 198, .45); }
 .kiosk-shell .holder-avatar::before { content: ""; position: absolute; inset: -5px; border: 1.5px solid transparent; border-top-color: var(--gold-bright); border-right-color: rgba(225, 196, 119, .3); border-radius: 50%; animation: spin 7s linear infinite; }
 .kiosk-shell .holder-label { margin: 0; color: var(--quiet); font-size: var(--fs-12); font-weight: 600; line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; }
-.kiosk-shell .holder-name { margin: 2px 0 0; color: var(--ink); font-family: 'Orbitron', sans-serif; font-size: var(--fs-16); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.kiosk-shell .holder-name { margin: 2px 0 0; color: var(--ink); font-family: 'Poppins', sans-serif; font-size: var(--fs-16); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .kiosk-shell .holder-dept { margin: 2px 0 0; color: var(--gold-bright); font-size: var(--fs-12); line-height: 1.35; }
 .kiosk-shell .holder-id { white-space: nowrap; }
 .kiosk-shell .elapsed-timer-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 8px 0; background: rgba(0, 0, 0, .3); border: 1px solid var(--edge-soft); border-radius: var(--radius-md); }
@@ -5065,10 +5061,9 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
 }
 
 /* --- Kiosk, overhaul 2: one-line header, round mode switch, DTR corner card, smaller text ------------------------- */
-/* Text about 10% smaller for the front desk's small laptop: in the header, the stage and the options the size scale
-   steps down by a tenth, with 12px as the floor (12px labels stay 12), so every kiosk style keeps its proportions. The
-   card setup and other pop-ups keep the shared sizes. */
-.kiosk-shell > :is(.kiosk-topbar, .kiosk-stage, .kiosk-actions) { --fs-14: .7875rem; --fs-16: .9rem; --fs-20: 1.125rem; --fs-28: 1.575rem; --fs-40: 2.25rem; --fs-60: 3.375rem; }
+/* The front desk's small laptop: text is 13 where it is 14 elsewhere, and the greeting, which is read from across the
+   room, is a tenth smaller. Every other size is one of the six every APG app uses: 12, 13, 14, 16, 20 and 28. */
+.kiosk-shell > :is(.kiosk-topbar, .kiosk-stage, .kiosk-actions) { --fs-14: .8125rem; --fs-40: 2.25rem; --fs-60: 3.375rem; }
 /* The greeting also follows the screen's width (and its height on short screens): those steps shrink by a tenth too. */
 .kiosk-shell .kiosk-hero h1 { font-size: clamp(var(--fs-40), 3.96vw, var(--fs-60)); }
 @media (max-width: 600px) { .kiosk-shell .kiosk-hero h1 { font-size: clamp(var(--fs-40), 12.6vw, var(--fs-60)); } }
@@ -5086,7 +5081,7 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
 @media (max-width: 600px) { .kiosk-shell .kiosk-topbar { width: calc(100% - 32px); margin-top: 10px; } }
 /* The office address reads a step below the brand (the owner's choice: 11px, the one exception to the 12px floor), in
    the same quiet colour. */
-.kiosk-shell .kiosk-topbar .brand-subtitle { font-size: .6875rem; }
+.kiosk-shell .kiosk-topbar .brand-subtitle { font-size: .75rem; }
 /* The count and the reader: two small round pills of the switch's dark glass and hairline edge, the same height; the
    reader keeps its coloured dot and word. Phones show the reader's dot alone, in a round pill. */
 .kiosk-shell .kiosk-topbar :is(.office-count, .scanner-pill) { box-sizing: border-box; height: 28px; padding: 0 12px; background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(0, 0, 0, .3)); border: 1px solid var(--edge); border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); font-weight: 500; letter-spacing: .02em; }
@@ -5126,9 +5121,9 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
 .kiosk-dtr-notice.is-urgent .kiosk-dtr-notice-title { color: var(--danger); }
 
 /* --- Admin, overhaul 2: one-line header, round tabs bar, smaller text, 150% scaling ------------------------------- */
-/* Text about 10% smaller on every admin page, its pop-ups and the unlock card, for the front desk's laptop at 150%
-   scaling (1280x640 in a maximized window): the kiosk's step-down of the size scale, with 12px as the floor. */
-.admin-shell { --fs-14: .7875rem; --fs-16: .9rem; --fs-20: 1.125rem; --fs-28: 1.575rem; --fs-40: 2.25rem; --fs-60: 3.375rem; }
+/* Text is 13 on every admin page, its pop-ups and the unlock card, for the front desk's laptop at 150% scaling
+   (1280x640 in a maximized window). */
+.admin-shell { --fs-14: .8125rem; --fs-40: 2.25rem; --fs-60: 3.375rem; }
 
 /* Header (its gold line and spacing: "Admin: header on the page"): the reader status, Scanner, Live view, Lock and the
    dev-only Sheets reset are quiet text links with their small icons, no frames, divided by thin gold hairlines, so the
@@ -5137,7 +5132,7 @@ a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px so
    of its header keeps its card for now). */
 .admin-shell .dashboard-header nav :is(a, button), .admin-shell .reader-status-button, .live-shell .dashboard-header nav a { box-sizing: border-box; gap: 6px; height: 22px; min-height: 22px; padding: 0 10px; color: var(--muted); background: none; border: 0; border-radius: 0; box-shadow: none; font-weight: 500; letter-spacing: .02em; }
 .admin-shell .dashboard-header nav :is(a, button), .live-shell .dashboard-header nav a + a { border-left: 1px solid var(--edge); }
-.admin-shell .dashboard-header nav :is(a, button) svg, .live-shell .dashboard-header nav a svg { width: 13px; height: 13px; }
+.admin-shell .dashboard-header nav :is(a, button) svg, .live-shell .dashboard-header nav a svg { width: 16px; height: 16px; }
 .admin-shell .reader-status-button, .live-shell .dashboard-header nav > :first-child { padding-left: 0; }
 :is(.admin-shell, .live-shell) .dashboard-header nav > :last-child { padding-right: 0; }
 .live-shell .dashboard-header nav { gap: 0; }

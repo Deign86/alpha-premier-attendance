@@ -81,7 +81,7 @@ export function AssistedAttendanceModal({
         <div className="assisted-modal-header">
           <div className="assisted-modal-title-wrap">
             <div className="assisted-modal-icon" aria-hidden="true">
-              <ShieldCheck size={22} />
+              <ShieldCheck size={20} />
             </div>
             <div>
               <p className="section-kicker">Kiosk assist mode</p>
@@ -92,7 +92,7 @@ export function AssistedAttendanceModal({
             </div>
           </div>
           <div className="assisted-timer-pill" aria-live="polite" title="Auto-closes if no action is taken">
-            <Clock size={13} /> Auto-cancels in {timeLeft}s
+            <Clock size={16} /> Auto-cancels in {timeLeft}s
           </div>
         </div>
 
@@ -162,7 +162,7 @@ export function AssistedAttendanceModal({
                       </div>
                       {isSelected && (
                         <div style={{ display: "grid", placeItems: "center", width: 24, height: 24, borderRadius: "50%", background: "var(--gold)", color: "#11100c" }}>
-                          <Check size={14} strokeWidth={3} />
+                          <Check size={16} strokeWidth={3} />
                         </div>
                       )}
                     </button>

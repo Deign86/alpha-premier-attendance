@@ -213,7 +213,7 @@ export function UpdateBanner({ manualCheckTrigger, beforeInstall }: UpdateBanner
               type="button"
               onClick={() => setModalOpen(true)}
             >
-              <Download size={14} />
+              <Download size={16} />
               View &amp; install
             </button>
             <button
@@ -237,7 +237,7 @@ export function UpdateBanner({ manualCheckTrigger, beforeInstall }: UpdateBanner
             <div className="setup-dialog-header">
               <div className="setup-title-wrap">
                 <div className="setup-icon">
-                  <ArrowUpCircle size={22} />
+                  <ArrowUpCircle size={20} />
                 </div>
                 <div>
                   <p className="section-kicker">Software update</p>
@@ -251,7 +251,7 @@ export function UpdateBanner({ manualCheckTrigger, beforeInstall }: UpdateBanner
                   aria-label="Close dialog"
                   onClick={() => setModalOpen(false)}
                 >
-                  <X size={18} />
+                  <X size={20} />
                 </button>
               )}
             </div>

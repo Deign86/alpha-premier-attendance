@@ -179,11 +179,11 @@ function KeyBody({ genderKey, holder, timezone, nowMs, leaving = false }: KeyBod
       </div>
       <dl className="elapsed-timer-container">
         <div className="elapsed-stat">
-          <dt><Clock size={14} aria-hidden="true" /> Time Out</dt>
+          <dt><Clock size={16} aria-hidden="true" /> Time Out</dt>
           <dd>{formatTime(holder.timeOut, timezone)}</dd>
         </div>
         <div className="elapsed-stat">
-          <dt><Timer size={14} aria-hidden="true" /> Elapsed</dt>
+          <dt><Timer size={16} aria-hidden="true" /> Elapsed</dt>
           <dd className="elapsed-counter">{formatLiveElapsed(holder.timeOut, nowMs)}</dd>
         </div>
       </dl>

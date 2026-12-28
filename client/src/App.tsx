@@ -758,7 +758,7 @@ export default function App() {
               <ResultPortrait photoUrl={success.user.photoUrl} fullName={success.user.fullName} />
               <div className="result-body">
                 <span className="result-status">
-                  {success.action === "TIME_IN" ? <LogIn size={15} aria-hidden="true" /> : <LogOut size={15} aria-hidden="true" />}
+                  {success.action === "TIME_IN" ? <LogIn size={16} aria-hidden="true" /> : <LogOut size={16} aria-hidden="true" />}
                   {success.action === "TIME_IN" ? "Timed in" : "Timed out"}
                 </span>
                 <h2 className="result-name">{success.user.fullName}</h2>
@@ -815,7 +815,7 @@ export default function App() {
               <ResultPortrait photoUrl={bathroomScanResult.user.photoUrl} fullName={bathroomScanResult.user.fullName} />
               <div className="result-body">
                 <span className="result-status">
-                  <KeyRound size={15} aria-hidden="true" />
+                  <KeyRound size={16} aria-hidden="true" />
                   {bathroomScanResult.genderKey === "MALE" ? "Male" : "Female"} key {bathroomScanResult.action === "CHECKOUT" ? "taken" : "returned"}
                 </span>
                 <h2 className="result-name">{bathroomScanResult.user.fullName}</h2>
@@ -883,7 +883,7 @@ export default function App() {
                   type="button"
                   onClick={() => openSetup(uid)}
                 >
-                  <ShieldCheck size={17} /> Set up this card
+                  <ShieldCheck size={16} /> Set up this card
                 </button>
               )}
           </div>
@@ -966,7 +966,7 @@ export default function App() {
             <div className="input-row">
               {!manualMode && (
                 <span className="scan-input-icon" aria-hidden="true">
-                  <Nfc size={22} />
+                  <Nfc size={20} />
                 </span>
               )}
               <input
@@ -997,14 +997,14 @@ export default function App() {
                   onClick={() => void submit(manualUid, "MANUAL_TEST")}
                   disabled={!manualUid.trim() || state !== "ready"}
                 >
-                  <ArrowRight size={18} /> Record
+                  <ArrowRight size={16} /> Record
                 </button>
               )}
             </div>
             <p className="input-hint">
               {manualMode ? (
                 <>
-                  <Keyboard size={14} /> Press Enter or use the button — a
+                  <Keyboard size={16} /> Press Enter or use the button — a
                   fallback when the reader is unavailable
                 </>
               ) : (
@@ -1072,7 +1072,7 @@ export default function App() {
             onClick={toggleManualMode}
             disabled={state !== "ready"}
           >
-            <Keyboard size={14} aria-hidden="true" /> Type card ID
+            <Keyboard size={16} aria-hidden="true" /> Type card ID
           </button>
         ))}
         {kioskMode === "bathroom" && scanNotice && (
@@ -1111,7 +1111,7 @@ export default function App() {
               type="button"
               onClick={() => openSetup()}
             >
-              <LockKeyhole size={15} /> Admin setup
+              <LockKeyhole size={16} /> Admin setup
             </button>
           )}
         </footer>
@@ -1193,7 +1193,7 @@ function KioskDtrNotice({ snapshot }: { snapshot: DtrSyncHealthSnapshot | null }
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => setDismissed(new Set(dismissed).add(kind))}
           >
-            <X size={14} aria-hidden="true" />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
       )}

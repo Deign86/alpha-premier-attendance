@@ -67,7 +67,7 @@ export function AdminUpdatesCard({ onManualCheck }: AdminUpdatesCardProps) {
           {version ? `Version ${version}` : desktop ? 'Version —' : 'Version: desktop app only'}
         </span>
         <button className="admin-button" type="button" onClick={onManualCheck}>
-          <ArrowUpCircle size={15} aria-hidden="true" />
+          <ArrowUpCircle size={16} aria-hidden="true" />
           Check for updates now
         </button>
       </div>
