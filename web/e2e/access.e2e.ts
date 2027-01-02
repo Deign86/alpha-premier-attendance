@@ -71,3 +71,11 @@ test('an open page is offered a newer version, and never made to take it', async
   await screen.getByRole('button', 'Update and restart').tap();
   await expect.poll(() => browser.evaluate("document.documentElement.dataset.before ?? 'opened again'")).toBe('opened again');
 });
+
+test('the page is asked for afresh each time, and its named files are kept', async ({ app }) => {
+  const page = await fetch(app.baseUrl);
+  const file = /\/assets\/[^"]+\.js/.exec(await page.text())?.[0] ?? '';
+  expect(page.headers.get('cache-control')).toBe('no-cache');
+  expect(page.headers.get('content-security-policy')).toContain("default-src 'none'");
+  expect((await fetch(new URL(file, app.baseUrl))).headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
+});

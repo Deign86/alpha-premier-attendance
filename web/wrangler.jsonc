@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The site on Cloudflare: the files of dist/ and nothing else, no server code. public/_headers has their headers.
+  "name": "apg-attendance",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  // Only at its own address, which is set on Cloudflare (README.md, "Publishing").
+  "workers_dev": false,
+  "preview_urls": false
+}

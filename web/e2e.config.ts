@@ -1,8 +1,8 @@
 import type { E2EConfig } from 'e2e';
 import { web } from '@e2e-dev/web';
 
-// End-to-end tests of the web version in Chromium, on the built page with the headers it is published with, against the
-// Firebase emulators (needs Java 21): npm run build:e2e, then npm run test:e2e. Never a real project or account.
+// End-to-end tests of the web version in Chromium, on the built page as Cloudflare serves it, headers and all, against
+// the Firebase emulators (needs Java 21): npm run build:e2e, then npm run test:e2e. Never a real project or account.
 //
 // No model is configured, so tests use exact locators and assertions only.
 //
@@ -26,7 +26,7 @@ export default {
         identity: 'alpha-premier-attendance-web',
         command: {
           executable: 'npx',
-          args: ['vite', 'preview', '--outDir', 'dist-e2e', '--host', '127.0.0.1', '--strictPort', '--port', '{port}'],
+          args: ['wrangler', 'dev', '--assets', 'dist-e2e', '--ip', '127.0.0.1', '--port', '{port}', '--inspector-port', '0', '--show-interactive-dev-session=false'],
           log: '.e2e/logs/app.log',
         },
       },

@@ -33,12 +33,17 @@ The dates, statuses, logo and typefaces come from `client/` and `shared/`, so a 
 
 ## Publishing
 
-`npm run build` makes a folder of plain files, `dist/`. Any host that serves files over HTTPS will do, on a company address. It is not published yet, and these hold for whichever host is chosen:
+It is hosted on Cloudflare, as a Worker named `apg-attendance` that only serves files. Set up once:
 
-1. Build with the three values in `.env.example`, the ones Keystone's own website is built with. They name the project; they are not secrets.
-2. Send the headers in `headers.json` with every file. Send `Cache-Control: public, max-age=31536000, immutable` instead for `/assets/`.
-3. Add the address to Firebase Authentication's authorized domains.
-4. Publish Keystone's rules from docs/adr/0112 first, or attendance admins are refused.
-5. Publish each merge to `main` once **Web tests** has passed on it.
+1. Publish Keystone's rules from its docs/adr/0112, or attendance admins are refused.
+2. In Firebase, under **Authentication → Settings → Authorized domains**, add the site's own address.
+3. On Cloudflare, under **Workers & Pages**, create a Worker with that name from the Hello World template.
+4. Under **Manage Account → Account API Tokens**, create a token with the role **Editor** for that Worker alone. In this repository's **Settings → Secrets and variables → Actions**, keep it as the secret `CLOUDFLARE_API_TOKEN`.
+5. In the same place, add the variables `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID` and `VITE_FIREBASE_APP_ID`, the ones Keystone's own website is built with. They name the project; they are not secrets.
+6. Add the variable `CLOUDFLARE_ACCOUNT_ID` last. Until it is there, nothing is published.
+7. Run the **Web version** workflow on `main`.
+8. On the Worker, under **Settings → Domains & Routes**, add the address as a custom domain.
 
-Each build has the name of its commit, also in `version.json`. An open page looks for a newer one when it opens and every four hours, and offers it: **Later**, or **Update and restart**. It never restarts by itself.
+From then on it updates itself. Each merge to `main` is published once **Web tests** has passed. Each build has the name of its commit, also in `version.json`. An open page looks for a newer one when it opens and every four hours, and offers it: **Later**, or **Update and restart**. It never restarts by itself.
+
+A merge that changes only `web/` releases no desktop app (`.github/workflows/release.yml`). So leave `[skip ci]` out of its title: that would stop the website's publishing too.
