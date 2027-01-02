@@ -39,7 +39,7 @@ It is hosted on Cloudflare, as a Worker named `apg-attendance` that only serves 
 2. In Firebase, under **Authentication → Settings → Authorized domains**, add the site's own address.
 3. On Cloudflare, under **Workers & Pages**, create a Worker with that name from the Hello World template.
 4. On the Worker, under **Settings → Build**, connect this repository: branch `main`, root directory `web`, build command `npm run build`, deploy command `npx wrangler deploy`. Turn off builds for other branches.
-5. In the same place, add the build variables `NODE_VERSION` with the value `22`, and `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID` and `VITE_FIREBASE_APP_ID`, the ones Keystone's own website is built with. They name the project; they are not secrets.
+5. In the same place, add the build variable `NODE_VERSION` with the value `22`. Which Firebase project it reads is in `.env.production`: public values, not secrets.
 6. Merge something to `main`. Connecting alone publishes nothing.
 7. On the Worker, under **Settings → Domains & Routes**, add the address as a custom domain.
 
