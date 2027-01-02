@@ -6,6 +6,10 @@ on:
       - main
     tags:
       - 'v*'
+    # The web version is not in the desktop app, so a merge that changes only it releases nothing. Tags ignore this.
+    paths-ignore:
+      - 'web/**'
+      - '.github/workflows/web.yml'
 
 # Workflow-level permissions: creating/updating the GitHub Release
 # (tauri-action POST /releases) requires contents:write, and the repo's
