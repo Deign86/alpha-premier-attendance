@@ -4,3 +4,4 @@ dist/
 *.tsbuildinfo
 dist-e2e/
 *-debug.log
+.wrangler/
