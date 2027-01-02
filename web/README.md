@@ -33,17 +33,18 @@ The dates, statuses, logo and typefaces come from `client/` and `shared/`, so a 
 
 ## Publishing
 
-It is hosted on Cloudflare, as a Worker named `apg-attendance` that only serves files. Set up once:
+It is hosted on Cloudflare, as a Worker named `apg-attendance` that only serves files. Cloudflare builds and publishes it from this repository by itself, so no key is kept here. Set up once:
 
 1. Publish Keystone's rules from its docs/adr/0112, or attendance admins are refused.
 2. In Firebase, under **Authentication → Settings → Authorized domains**, add the site's own address.
 3. On Cloudflare, under **Workers & Pages**, create a Worker with that name from the Hello World template.
-4. Under **Manage Account → Account API Tokens**, create a token with the role **Editor** for that Worker alone. In this repository's **Settings → Secrets and variables → Actions**, keep it as the secret `CLOUDFLARE_API_TOKEN`.
-5. In the same place, add the variables `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID` and `VITE_FIREBASE_APP_ID`, the ones Keystone's own website is built with. They name the project; they are not secrets.
-6. Add the variable `CLOUDFLARE_ACCOUNT_ID` last. Until it is there, nothing is published.
-7. Run the **Web version** workflow on `main`.
-8. On the Worker, under **Settings → Domains & Routes**, add the address as a custom domain.
+4. On the Worker, under **Settings → Build**, connect this repository: branch `main`, root directory `web`, build command `npm run build`, deploy command `npx wrangler deploy`. Turn off builds for other branches.
+5. In the same place, add the build variables `NODE_VERSION` with the value `22`, and `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID` and `VITE_FIREBASE_APP_ID`, the ones Keystone's own website is built with. They name the project; they are not secrets.
+6. Merge something to `main`. Connecting alone publishes nothing.
+7. On the Worker, under **Settings → Domains & Routes**, add the address as a custom domain.
 
-From then on it updates itself. Each merge to `main` is published once **Web tests** has passed. Each build has the name of its commit, also in `version.json`. An open page looks for a newer one when it opens and every four hours, and offers it: **Later**, or **Update and restart**. It never restarts by itself.
+From then on it updates itself with each merge to `main`. **Cloudflare does not wait for the tests**, so merge only when **Web tests** has passed on the pull request. Each build, and what went wrong in one, is on the Worker under **Deployments**. To go back to an earlier version, choose it there and roll back.
+
+Each build has the name of its commit, also in `version.json`. An open page looks for a newer one when it opens and every four hours, and offers it: **Later**, or **Update and restart**. It never restarts by itself.
 
 A merge that changes only `web/` releases no desktop app (`.github/workflows/release.yml`). So leave `[skip ci]` out of its title: that would stop the website's publishing too.
