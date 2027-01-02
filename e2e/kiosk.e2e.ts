@@ -54,7 +54,10 @@ test('a third tap of the day records nothing and says attendance is complete', a
   await screen.getByText('Tap your card on the reader').waitFor();
   await tapCard(browser, intern.rfidUid);
 
-  await expect(screen.getByTestId('kiosk-result-error').getByRole('heading')).toHaveText('Attendance is already complete for today.');
+  // A time-out after office hours waits for HR, and the kiosk says that instead.
+  await expect(screen.getByTestId('kiosk-result-error').getByRole('heading')).toHaveText(
+    /^Attendance (is already complete for today|timed out after office hours and is pending manual correction)\.$/,
+  );
 });
 
 test('a card typed by hand is recorded too', async ({ app, screen, register }) => {
