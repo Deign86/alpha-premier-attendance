@@ -45,7 +45,7 @@ Admin → System → ID register shows `Backup: N of M records are in the shared
 
 ## Who can read them
 
-The kiosk's account and a Keystone owner. The rules and their tests are in `Deign86/apg-keystone` (`firestore.rules`, `e2e/cloud/kiosk-backup.e2e.ts`, `docs/adr/0027` and `0028`).
+The kiosk's account and a Keystone owner. An attendance admin reads three of the lists: `attendance`, `bathroom_log` and `payroll_cutoffs`, which the web version shows ([web/README.md](../web/README.md)). The rules and their tests are in `Deign86/apg-keystone` (`firestore.rules`, `e2e/cloud/kiosk-backup.e2e.ts`, `docs/adr/0027`, `0028` and `0112`).
 
 ## Is this safer than before?
 

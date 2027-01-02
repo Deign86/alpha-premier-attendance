@@ -53,6 +53,7 @@ Paper logbooks and generic HR tools assume someone is watching the door. This ap
 - **Office rules built in** — 8:00–17:00 hours, late and undertime deductions, 17:00 time-out cap, unpaid lunch.
 - **One payroll authority** — every desktop payroll result comes from the Rust engine with dated policy versions, so a rule change never reprices past days.
 - **Boss-friendly live view** — read-only browser dashboard over the office Wi-Fi, no install.
+- **Web version** — the CEO and the attendance admins see the days, the bathroom key log and payroll from any browser, read-only ([web/README.md](web/README.md)). Not published yet.
 - **Audit-ready payroll** — semi-monthly cutoffs that freeze on finalize, one consolidated intern PDF per cutoff.
 - **Admin access by person** — an admin RFID card, or the person's own Keystone account (the CEO decides who); a forgotten password is reset by email.
 

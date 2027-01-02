@@ -1,0 +1,20 @@
+// The tests' copy of who may read the kiosk's records. The live rules, and the tests that guard them, are
+// Deign86/apg-keystone's (firestore.rules, e2e/cloud/kiosk-backup.e2e.ts, docs/adr/0112). Never deploy this file.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents/keystone/{company} {
+    function member() {
+      return request.auth != null && exists(/databases/$(database)/documents/keystone/$(company)/members/$(request.auth.uid));
+    }
+    function me() {
+      return get(/databases/$(database)/documents/keystone/$(company)/members/$(request.auth.uid)).data;
+    }
+    match /members/{uid} {
+      allow read: if member();
+    }
+    match /{list}/{id} {
+      allow read: if list.matches('att_[a-z_]+') && member() && me().role == 'owner';
+      allow read: if list in ['att_attendance', 'att_bathroom_log', 'att_payroll_cutoffs'] && member() && me().get('attendanceAdmin', false) == true;
+    }
+  }
+}

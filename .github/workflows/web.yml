@@ -1,0 +1,55 @@
+name: Web version
+
+# Builds the web version (web/) and runs its tests in Chromium against the Firebase emulators. Publishing waits for
+# "Web tests" (web/README.md, "Publishing").
+on:
+  # Every pull request, whatever it touches: a required check that never runs leaves its pull request waiting for ever.
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Web tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      # The Firestore emulator needs it.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Types
+        run: npm run typecheck
+      - name: Build
+        run: npm run build && npm run build:e2e
+      - name: Chromium
+        run: npx @e2e-dev/web install chromium
+      - name: End-to-end tests
+        run: npm run test:e2e
+      - name: What a failed test saw
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-e2e
+          path: web/.e2e
+          include-hidden-files: true

@@ -89,6 +89,13 @@ Load the `e2e` skill (`.agents/skills/e2e`) before you write, run or debug one. 
 
 ---
 
+### Web version
+- **What**: `web/` shows the kiosk's records in a browser, read from Keystone's Firebase. It never writes, prices nothing, and is its own npm package, outside the workspaces. Read `web/README.md` before changing it.
+- **A column it shows** (`web/src/records.ts`) is the kiosk's own. A migration that renames one, or a new status, changes it there too.
+- **Run** in `web/`: `npm run typecheck`, `npm run build:e2e`, `npm run test:e2e`. CI runs them as `Web tests`.
+
+---
+
 ### Verification Workflow
 Run the narrowest relevant checks first, followed by required repository gates. Review the diff for dead code, unrequested complexity, type assertions without safety comments, and unnecessary dependencies.
 

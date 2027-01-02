@@ -16,7 +16,7 @@
     "build": "node scripts/auto-clean.mjs && npm run build -w shared && npm run build -w client && npm run build -w server",
     "build:fast": "npm run build -w shared && npm run build -w client && npm run build -w server",
     "lint": "npm run lint -w shared && npm run lint -w client && npm run lint -w server && npm run lint:oxlint",
-    "lint:oxlint": "oxlint --config oxlint.config.ts shared/src client/src server/src e2e e2e.config.ts",
+    "lint:oxlint": "oxlint --config oxlint.config.ts shared/src client/src server/src e2e e2e.config.ts web/src web/e2e web/e2e.config.ts web/vite.config.ts",
     "typecheck": "npm run build -w shared && npm run typecheck -w client && npm run typecheck -w server && tsc -p e2e/tsconfig.json",
     "test": "npm run build -w shared && npm run test -w shared && npm run test -w client && npm run test -w server && npm run verify:mcp",
     "test:mcp": "node scripts/verify-tauri-mcp.mjs",
